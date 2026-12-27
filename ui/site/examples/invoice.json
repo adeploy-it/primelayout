@@ -1,0 +1,183 @@
+{
+  "number": "001/2026",
+  "date": "2026-08-28",
+  "currency": "GBP",
+  "seller": {
+    "name": "ACME Ltd",
+    "vat": "GB 123 4567 89"
+  },
+  "customer": {
+    "name": "Russell Construction plc",
+    "address": "14 Harbour Street, London E1 6AN"
+  },
+  "lines": [
+    {
+      "sku": "SRV-100",
+      "desc": "Backend consulting: requirements analysis",
+      "qty": 4,
+      "price": 55.0,
+      "amount": 220.0
+    },
+    {
+      "sku": "SRV-101",
+      "desc": "Billing API development",
+      "qty": 7,
+      "price": 62.0,
+      "amount": 434.0
+    },
+    {
+      "sku": "SRV-102",
+      "desc": "Code review and hardening",
+      "qty": 10,
+      "price": 69.0,
+      "amount": 690.0
+    },
+    {
+      "sku": "SRV-103",
+      "desc": "Database schema migration",
+      "qty": 13,
+      "price": 76.0,
+      "amount": 988.0
+    },
+    {
+      "sku": "SRV-104",
+      "desc": "Payment gateway integration",
+      "qty": 16,
+      "price": 83.0,
+      "amount": 1328.0
+    },
+    {
+      "sku": "SRV-105",
+      "desc": "Load testing and profiling",
+      "qty": 19,
+      "price": 90.0,
+      "amount": 1710.0
+    },
+    {
+      "sku": "SRV-106",
+      "desc": "Technical documentation",
+      "qty": 5,
+      "price": 97.0,
+      "amount": 485.0
+    },
+    {
+      "sku": "SRV-107",
+      "desc": "Team training (2 days)",
+      "qty": 8,
+      "price": 59.0,
+      "amount": 472.0
+    },
+    {
+      "sku": "SRV-108",
+      "desc": "Post-release support",
+      "qty": 11,
+      "price": 66.0,
+      "amount": 726.0
+    },
+    {
+      "sku": "SRV-109",
+      "desc": "Authentication module refactoring",
+      "qty": 14,
+      "price": 73.0,
+      "amount": 1022.0
+    },
+    {
+      "sku": "SRV-110",
+      "desc": "CI pipeline setup",
+      "qty": 17,
+      "price": 80.0,
+      "amount": 1360.0
+    },
+    {
+      "sku": "SRV-111",
+      "desc": "Monitoring and alerting",
+      "qty": 20,
+      "price": 87.0,
+      "amount": 1740.0
+    },
+    {
+      "sku": "SRV-112",
+      "desc": "Slow query optimisation",
+      "qty": 6,
+      "price": 94.0,
+      "amount": 564.0
+    },
+    {
+      "sku": "SRV-113",
+      "desc": "Accounting export",
+      "qty": 9,
+      "price": 56.0,
+      "amount": 504.0
+    },
+    {
+      "sku": "SRV-114",
+      "desc": "Roles and permissions",
+      "qty": 12,
+      "price": 63.0,
+      "amount": 756.0
+    },
+    {
+      "sku": "SRV-115",
+      "desc": "Customer bug fixes",
+      "qty": 15,
+      "price": 70.0,
+      "amount": 1050.0
+    },
+    {
+      "sku": "SRV-116",
+      "desc": "Dependency updates",
+      "qty": 18,
+      "price": 77.0,
+      "amount": 1386.0
+    },
+    {
+      "sku": "SRV-117",
+      "desc": "Backup and disaster recovery",
+      "qty": 4,
+      "price": 84.0,
+      "amount": 336.0
+    },
+    {
+      "sku": "SRV-118",
+      "desc": "Application security review",
+      "qty": 7,
+      "price": 91.0,
+      "amount": 637.0
+    },
+    {
+      "sku": "SRV-119",
+      "desc": "Event architecture review",
+      "qty": 10,
+      "price": 98.0,
+      "amount": 980.0
+    },
+    {
+      "sku": "SRV-120",
+      "desc": "Release automation",
+      "qty": 13,
+      "price": 60.0,
+      "amount": 780.0
+    },
+    {
+      "sku": "SRV-121",
+      "desc": "Maintenance, March",
+      "qty": 16,
+      "price": 67.0,
+      "amount": 1072.0
+    },
+    {
+      "sku": "SRV-122",
+      "desc": "Maintenance, April",
+      "qty": 19,
+      "price": 74.0,
+      "amount": 1406.0
+    },
+    {
+      "sku": "SRV-123",
+      "desc": "Project closure and handover",
+      "qty": 5,
+      "price": 81.0,
+      "amount": 405.0
+    }
+  ]
+}

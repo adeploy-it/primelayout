@@ -1,0 +1,70 @@
+#primelayout 0.2
+
+// A sales dashboard on one page: the same data in six charts.
+
+@meta
+  title: Sales dashboard {{ doc.year }}
+  lang: en
+  locale: en-GB
+
+@font bold
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+  style: bold
+
+@font body
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+
+@style chart
+  font: body
+  size: 7.5pt
+  color: #374151
+
+@style label
+  font: body
+  size: 8pt
+  color: #6b7280
+
+@style title
+  font: bold
+  size: 18pt
+  role: h1
+
+@style figure
+  font: bold
+  size: 16pt
+  color: #1f4a35
+
+@page
+  size: A4
+  margin: 15mm
+
+@data sales
+  source: {{ doc.sales }}
+  sort: {{ row.date }}
+
+@band report-header over:{{ data.sales }} h:260mm
+  text at:0mm,0mm size:180mm,9mm style:title | Sales dashboard {{ doc.year }}
+  text at:0mm,13mm size:55mm,4mm style:label | Revenue
+  text at:0mm,17mm size:55mm,8mm style:figure | {{ sum(row.amount) | money }}
+  text at:60mm,13mm size:55mm,4mm style:label | Sales
+  text at:60mm,17mm size:55mm,8mm style:figure | {{ count() }}
+  text at:120mm,13mm size:60mm,4mm style:label | Average sale
+  text at:120mm,17mm size:60mm,8mm style:figure | {{ avg(row.amount) | money }}
+  line at:0mm,28mm to:180mm,28mm stroke:0.5pt color:#c3cac6
+
+  chart at:0mm,32mm size:180mm,68mm type:column by:{{ row.date | date('mm/yyyy') }} series:{{ row.region }} stacked style:chart | Revenue by month and region
+    value of:{{ sum(row.amount) | money(0) }}
+
+  chart at:0mm,106mm size:87mm,70mm type:bar by:{{ row.customer }} desc first:{{ 6 }} others:{{ 'Other customers' }} labels style:chart | Top customers
+    value of:{{ sum(row.amount) | money(0) }}
+  chart at:93mm,106mm size:87mm,70mm type:donut by:{{ row.region }} desc labels style:chart | Share of each region
+    value of:{{ sum(row.amount) | money(0) }}
+
+  chart at:0mm,182mm size:87mm,74mm type:line by:{{ row.date | date('mm/yyyy') }} labels style:chart | Revenue over time
+    value of:{{ sum(row.amount) | money(0) }}
+  chart at:93mm,182mm size:87mm,74mm type:column by:{{ row.item }} style:chart | Average and highest amount by item
+    value of:{{ avg(row.amount) | money(0) }} | Average
+    value of:{{ max(row.amount) | money(0) }} | Highest
+
+@band page-footer h:6mm
+  text at:0mm,2mm size:180mm,4mm style:label align:right | Page {{ page.number }} of {{ page.total }}

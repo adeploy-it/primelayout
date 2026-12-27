@@ -1,0 +1,111 @@
+#primelayout 0.2
+
+// A catalogue: the logo is in the template, the photographs are in the data,
+// and each item has its barcode and a QR code that leads to its page.
+@meta
+  title: {{ doc.title }}
+  lang: en
+  locale: en-GB
+
+@font bold
+  family: Inter, Segoe UI, Arial
+  style: bold
+
+@font body
+  family: Inter, Segoe UI, Arial
+
+@style body
+  font: body
+
+@style name
+  font: bold
+  size: 13pt
+  role: h2
+
+@style small
+  font: body
+  size: 8pt
+  color: #5b6b63
+
+@style title
+  font: bold
+  size: 20pt
+  color: #1f4a36
+  role: h1
+
+@page
+  size: A4
+  margin: 15mm
+
+@image logo
+  data: iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAYAAAA8AXHiAAAPY0lEQVR42u2cW2xc13WG/7X2PqRIXSjFkhvLusN269R2ao1DyYrs
+  data: ga24lqxbEPTIsusYsdUkgIoAadMCRYNWUQ3kJQWKALaDIkCDPBR9IJDEViTbEoKAtuBIjNkGfWBsIKUt2ejEVSRFvM7l7LX6MCRF
+  data: SaQ4Zzgk55yzf2BeOARnZs93/rX2+s8moREKQ5Pr7+fe3t7K+I82hZ/rcCODn2XDeedcBap5Nma7OhEADK95lwIlAC+BUFbRUqu2
+  data: vmRapPjeq28Pjv0K5fN5093d7aq/Xr9oVu/0yBHG0aM6/ibu2pNbWVQ+BKU8G9oikXaYVmugCnUKFfHf7gKLA1P92lXhIneFgGEO
+  data: 7L9B3JvvHzt7auIX83mLWQBWN1i5XC4Yd6gNux98nA3yUeS+bFqClRCBOAFUodCIAECJQd6pmsC3ojH7ImI2IICsBUTgIjlJpN2B
+  data: K3//N6//6sJ4NUJXl5t7sKovpABk7a4tj1lL31DgcTIMqTioSkQKAhE3xBW95rg6Agp1pGQ4MAQmSDm6CKIXzx0/+wIAN9lE5gas
+  data: qj1GAMz63Vv+QaHfNNZaKUeipEIg40FKMmbqlKBEbE2LhTh3ylX0Ox++dvbUWF+stZZGE6uf+uEP3dpducc+8an1L5vAPq+RQJ0T
+  data: EBkCsYcq4SLise9RJZKIrblTRZ5e8Ye306dvu+P0uXPnBGFo0Nc3I1y1gEBjD9m498E9qvITMBupuAoRAv9tpNvBQERmUQu70dJx
+  data: 58yzH508cwkhDLrgZgMWVytgnj9YPPojsmavOicqqkRk/MpnphGrsOEA0Etaib547vXeEzP1XWZGpwpDAl18hVvsHilHjkCGrjbm
+  data: XlmokICBiAPRYmI+uGzj7b3vvvXOu7lcLigUChLHsSifzxsA+GBJ8SccmN2uHFUIvvRlvDQKmEEElUq0//wbvcfDMDRdU4wjeOrN
+  data: X950d3dH77eP/MgE1kPlNdHcQxSqIA6CV9bu3LK9q6vL5fN5OyNYYRia7u7uaO3OB/aawO6NyhUPldfkGseqIsRkmPHtSVDRtKVw
+  data: 3NbW7tyy3QT4uYoCCj+b8pqiKqozLYFx5cqx86/9ct/1O8XJzTu1tbWZVffc01ayoz9gYzaKyPjQ08vruqpILOIiE9i7l2745H8N
+  data: vPq/702ecU040fj2cd3OziNBW/CtSrHi51ReM0lABKgWV7Jb1fvT3uL4z3m8BPb29kZrd3c+xAH/TaUcVYhg/bp5zSBWESXDbRcc
+  data: /wcAQRjS9c27kugLxLwEKuT7Kq8aS6IRJ2Ja7L4NOx/Io6vLhWFoaLxh37Cz808R8BsSiSOC76u84jXygWWpRKdXrpUdmy5vEu7v
+  data: 76+6FukuNqwg+LvxvOI38pFAibaOXg6WdnV1OVMoFOSuPfmVFUT/qqKLqVoefRn0isWWQp0JAi6NuNEr9287zQAw6op/bluCVapa
+  data: 8VB51UUWyKgTA5LDIQBeE25tI+gurd5K7MNlr/pdS0TImOVnBj98gv+gvxIR9CEVgb9rwWuWcmxtK5Fs49+tso+RMQpV37R7zVZG
+  data: IwcA21gYu8iaxQoV3195zVKsImDLDzOL/Baqfkm8GiaNRFgJO6uNuz/z59WwLSIzW7NdRQDfuHs1tCZG/ty71xyA5Y+9e80NWF41
+  data: tg0EZr9cHqwGS1RQLJXA5CcyHqwGyYlgcVs77rvzboyWSt65PFizl2GDoZFhbPv0A/inw3+LyEV+UTxYjZDCWotDn38KnX/8J3jk
+  data: gW0YGBqEYX8vpAdrFm51ZWgQn+vcji333A8RwTe++NWxUujTCg9WvV6lCoDw9af/AswMVcWWezdjR+d2/H5wAMZ41/Jg1eFWg8ND
+  data: 2P3QDmy5dzNkbI6sqvj601/GotZF1X+H6eXBiiMiQrFSwsP3d0JVISpgZhARNt99Dz55yyqUowrIjx88WLGgKpew6fZ1+Pyju0BE
+  data: MGxARIhcBMMGzzzxBQyNDPsm3oMVvww+t+9J3NKxApGLJpzJsAEz4/n9B7F+9RqUyiXvWh6sGt2qVMT61Wvw3L4nJ2Ca/HzkInQs
+  data: XYbn9z2JgeEh71oerBoWhBgjxSIO7T+IjqXLrnGryY4GAM/texKb1qz3ruXBmtmtIhfhEx3L8eye8Aa3msq1vvDoLlzxA1MP1oxu
+  data: NTqK3N33Ykl7O6R6cmlaCAEgn9taHT3429o8WNNLASb89TNfQWAD6E2m64YNRAQPb96KHZ2fxcCwdy0P1jSgTMQ3YwPRmUDRMfTG
+  data: J/M+5vFg3QjJpPhGx6CpBUYV8TGPB2t6QCbHN1qDW13jWj7m8WBN14hfH9/Eafh9zOPBmhqqKeKbuCMKH/N4sKYsg1PFN3H+ho95
+  data: PFjXutVN4pu4ruVjHg/WRH80U3wTx7UAH/NkHqxa45t6XMvHPBkGK058EwcuwMc8GS+Ftcc3ccqhj3kyDFY98U3tuPqYJ7Ng1RPf
+  data: xIHWxzwZBGs28U0s18p4zJM5sGYT38TZGGQ95uHMQTWL+Cbu6CHLMU+mwGpEfBPntbIc82QGrEbFN3FdK6sxT2bAamR8E8e1gGzG
+  data: PJkAq9HxTT2ulbWYJxNgzUV8EwcuIHsxT0ZKYePjmzjlMIsxT+rBmsv4pnassxfzpB6suYxv4sCdtZgn1WDNR3wTy7UyFPOkGqz5
+  data: iG/ibCCyFPNwqqGah/gm7ughKzFPasGaz/gmznvKSsyTSrDmO76J61pZiHlSCdZCxDdxXAtIf8yTOrAWKr6px7XSHPOkDqyFjG/i
+  data: wAWkO+ZJYSlcuPgmTjlMe8yTKrCaIb6pHf90xzypAqsZ4ps4F0GaY57UgNVM8U0s10ppzJMasJopvomz0UhrzMOpgaqJ4pu4o4c0
+  data: xjypAKsZ45s47z2NMU/iwWrW+Caua6Ut5kk8WM0c38RxLSBdMU+iwaonvlHVBXnU6lppiXk48W4VM74hogV51HKRAOmJeWyyC+G1
+  data: 8Y0TN6NbjRRHZ3SQhr9LVbS2tKIlCG5aDifHPKfOvImOJctm/EwerDnoS64MDeCxrQ/PGN+oKogII8VRPPrVAxgYGoS1dl4As8bi
+  data: wuWL+Oahr+HwgS8hchGssdNcJldjnp/1nEaSY57EglVPfKOqGBgaxJXBgXkF6/LAFRTLpZouFpkU85z8RTeWL+uAc86DNV9uNTA0
+  data: OBHfxAmbrbUTj/kCK7AWTLW1s5Njnjf/82xiY55EgjVVfMM17kPi7NYa5axxXuf6mOe3Fy+gJQjmvS/M3K4wqfFN3BFK0mOexIGV
+  data: 5PgmzmdMeszDSbuakxzfxHWtJMc8iQIrDfFNHNcCkhvzcNKu4mY9fTOXrpXEmCcxYCXh9M1cwAUkM+ZJUCls/tM3c1EOk3qah5Oy
+  data: wEk5fdP4yymZp3kSAVaSTt/MxUWVxNM8nISFTdrpmzlxrYSd5ml6sJJ4+mYuNi5JO83DTQ9ViuObuKOHJMU8TQ1WFuKbOGuRpJiH
+  data: m/kqzUJ8E9e1khLzNC1YWYpv4rgWkIyYh5v56sxKfFOPazV7zNOUYGUxvokDF9D8MU+TlsLsxTdxymESYh5uxoXLanxT+2XX/DFP
+  data: 093zrqoQEfzlgS+hEkUQcbOOMMaPf0UuWrDPJSKIXNSY96BA2ZWR+9R9yG/eip/1nMaKjuVNdZqnqcAybPD7wQEc3Lkf2+/vbPhb
+  data: XL60Y0F6NVXF4rZ2WGOnPVNY7xf37a/9HR79ygE450BETXPooqnAUiiMqTbu//Lv34eqgNkAs1ysaoQNlCuViS36fH0BIoL2RW34
+  data: +TtvY7RUrJ4oogZ2IERY0r4Yw6MjTRVO0/onOpuqQDMxBkeGUCyXQGisuxAtjGuNn8IeLRbnxA1XdCwHN9muuel6LFHB0sVL0LFk
+  data: 2Zz8/YXos8ZL4dL2Jan5TIkDa7x8CNJ1F0MaP1Oixg1eHiwvLw+W13yD5SM4r7kASwVlvwxec+FYL3JgAWjkl8OrcWCpdyyvBosA
+  data: VlA5cf/Vy6uppYoSt2rpRRdFg0RsAX/jk9eskIo4sIDS97jdyQgphv2ieDXIrhxIL5uP+z+OOu5Ys9q0BlvFSUSAv6vOqy6kCGRU
+  data: pGQr9hkGoEr0uooQ/MDUq26jUiFroYqzKy6VL3MYhubD186ecuXolLHGqKrzy+QVfydIUNWKCv1jb29vhfv7+xkAEdNrxAQQiV8l
+  data: r9hlkMhIVBm8db07A4BMoVBQALhlw7r/cYgOEXH71WmEl1cNVAGRDQyr0+/8WjZ259raqvey5nK5oO90z+CyO25vt63BIxJJROSb
+  data: eK+aJETEGknROXNw4NjJkUKhoAYACoWChmFo+kc+7mGlh0yL3ShOHBH5Zt5rJrcSY41xkfuzj072/ArVqYLw1eeBj0/997AK/72K
+  data: DoFZ4AemXjffCTo2zK4SvfrhG++8ihAGgAMmzaz6+vo0l8sF7771yw+WbVrdErS37HCR83Mtr2lLIBtjVGR0lZEthacKDi9fNalr
+  data: oCkUCprP5y14cc+ojNzHhv9IRcSXRK8bzIrIEaGoogffPfFOH24NGX19ExOFqXZ+DEBu25NrbxFzAUztcCogPzz1Gu+btBQsam2t
+  data: FMvfOn+i52gulwt6e3sr10N0g8WFYWgKud6iAgcIcGACFH6+5QUFKqYlaI1KpeOlSvGfx6C64V6+6WdVIQy64NY93rmbA3pFFaQq
+  data: QiDrlzezUJVMi22Vijt+rn3dfnR1uTGGdKqyN7W64HK5XHD+jZ7jGkX7iAC21qq/0zSTtQ+A2EUtk6HSMX6mnBzcdMdXKBQkl8sF
+  data: v36r971lG297myzfxsbeKc7J2DF1P51PP1URjWXI6uSFDUOLDp87cWLcqaZtj2oDIwzNmO2Z9bs7f0zG7IUI1IkDkR9HpLbyAWSY
+  data: AL0kTp89f6Ln+CSXuumMs7adXleXQxgaAHrueM8+UuwF6CJZY6pGqQ5+mJqeUQJQAROxNSROjpVH5K7zJ3qOI5cLxlxqxu+6nlJG
+  data: AHT1js/cYlvpB8aavQpAI4fqSR8yvkQmsYtSARETE5ExUCcXCXju/Z+eOXZd1aoZkvia9CIbdn/mcWXzV6S6jYxZqs5BRaHQiJTY
+  data: z7+au3+CgsBs2DLECVT0d6T6snPmux+dPHNpEiMa133q1TUveNdT+ZXFy6OHwXqYQLdyiyWNBCp+/NWs4sBU/6edyiWAzriKfLcV
+  data: OPOb13sGAABHjjCOHpXZwFG/qu41UXdXhfkliwaHHwla7baoIg+y4bw6EfjbnputMy8BeAnAgG013+v/8S/+b+LJfN6iu3tWffP/
+  data: A0TeLgfOCx+IAAAAAElFTkSuQmCC
+
+@band report-header h:24mm
+  image at:0mm,0mm size:15mm,15mm src:logo alt:{{ 'Logo' }}
+  text at:20mm,0mm size:120mm,15mm style:title valign:middle | {{ doc.title }}
+
+@band detail source:{{ doc.products }} h:38mm
+  line at:0mm,0mm to:180mm,0mm
+  image at:0mm,4mm size:30mm,30mm align:center valign:middle alt:{{ row.name }} | {{ row.photo }}
+  text at:36mm,5mm size:70mm,7mm style:name | {{ row.name }}
+  text at:36mm,13mm size:62mm,5mm grow | {{ row.note }}
+  text at:36mm,28mm size:62mm,5mm style:small | {{ row.code }}
+  text at:36mm,21mm size:62mm,6mm font:bold font-size:12pt | £{{ row.price | money }}
+  barcode at:104mm,5mm size:44mm,20mm type:ean13 caption style:small | {{ row.ean }}
+  barcode at:154mm,4mm size:26mm,26mm type:qr | {{ doc.site & row.code }}
+
+@band page-footer h:8mm
+  text at:90mm,2mm size:90mm,5mm style:small align:right | Page {{ page.number }} of {{ page.total }}

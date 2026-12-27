@@ -1,0 +1,22 @@
+[package]
+name = "primelayout-wasm"
+description = "The PrimeLayout engine for the browser: the designer as a static site"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+primelayout-core.workspace = true
+primelayout-design.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

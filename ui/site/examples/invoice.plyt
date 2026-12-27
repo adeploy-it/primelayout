@@ -1,0 +1,93 @@
+#primelayout 0.2
+
+// An invoice: sections with a height, and objects placed on them by
+// coordinates. It computes what the data does not carry (line amounts, VAT)
+// and prints some things only when they apply.
+
+@meta
+  title: Invoice {{ doc.number }}
+  lang: en
+  locale: en-GB
+  author: {{ doc.seller.name }}
+
+@font bold
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+  style: bold
+
+@font body
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+
+@style label
+  font: body
+  size: 7.5pt
+  color: #6b7280
+
+@style td
+  font: body
+  size: 9pt
+
+@style th
+  font: bold
+  size: 8pt
+  color: #ffffff
+
+@style title
+  font: bold
+  size: 20pt
+  role: h1
+
+@page
+  size: A4
+  margin: 15mm
+
+@band report-header h:66mm
+  text at:0mm,0mm size:100mm,8mm style:td font:bold font-size:13pt | {{ doc.seller.name }}
+  text at:0mm,7mm size:100mm,5mm style:label | VAT no. {{ doc.seller.vat }}
+  text at:100mm,0mm size:80mm,10mm style:title align:right | INVOICE
+  text at:100mm,10mm size:80mm,5mm style:td align:right | No. {{ doc.number }}, {{ doc.date | date('dd/mm/yyyy') }}
+  line at:0mm,18mm to:180mm,18mm stroke:1.5pt color:#1f4e79
+  rect at:95mm,24mm size:85mm,28mm color:#c5ccd6 fill:#f5f7fa grow
+  text at:99mm,26mm size:77mm,4mm style:label | BILL TO
+  text at:99mm,31mm size:77mm,6mm style:td font:bold font-size:11pt grow | {{ doc.customer.name }}
+  text at:99mm,38mm size:77mm,10mm style:td grow | {{ doc.customer.address | default('address not given') }}
+  rect at:0mm,58mm size:180mm,8mm stroke:0pt fill:#1f4e79
+  text at:2mm,58mm size:20mm,8mm style:th valign:middle | CODE
+  text at:24mm,58mm size:80mm,8mm style:th valign:middle | DESCRIPTION
+  text at:106mm,58mm size:16mm,8mm style:th align:right valign:middle | QTY
+  text at:124mm,58mm size:24mm,8mm style:th align:right valign:middle | PRICE
+  text at:150mm,58mm size:28mm,8mm style:th align:right valign:middle | AMOUNT
+
+// The first page has the headings under its letterhead; the others get them
+// from here.
+@band page-header h:8mm fill:#1f4e79 when:{{ page.number > 1 }}
+  text at:2mm,0mm size:20mm,8mm style:th valign:middle | CODE
+  text at:24mm,0mm size:80mm,8mm style:th valign:middle | DESCRIPTION
+  text at:106mm,0mm size:16mm,8mm style:th align:right valign:middle | QTY
+  text at:124mm,0mm size:24mm,8mm style:th align:right valign:middle | PRICE
+  text at:150mm,0mm size:28mm,8mm style:th align:right valign:middle | AMOUNT
+
+@band detail source:{{ doc.lines }} h:6.5mm
+  text at:2mm,0mm size:20mm,6.5mm style:td valign:middle | {{ row.sku }}
+  text at:24mm,0mm size:80mm,6.5mm style:td valign:middle grow | {{ row.desc }}
+  text at:106mm,0mm size:16mm,6.5mm style:td align:right valign:middle | {{ row.qty }}
+  text at:124mm,0mm size:24mm,6.5mm style:td align:right valign:middle | {{ row.price | money }}
+  text at:150mm,0mm size:28mm,6.5mm style:td align:right valign:middle | {{ row.qty * row.price | money }}
+  // Large amounts are marked in the margin.
+  rect at:0mm,1mm size:1mm,5mm stroke:0pt fill:#e07a1f when:{{ row.qty * row.price >= 1000 }}
+  line at:0mm,6.5mm to:180mm,6.5mm stroke:0.3pt color:#dde1e7
+
+@band report-footer over:{{ doc.lines }} h:34mm
+  text at:0mm,6mm size:90mm,5mm style:label | {{ count() }} lines, average amount {{ avg(row.qty * row.price) | money }} {{ doc.currency }}
+  text at:0mm,11mm size:90mm,10mm style:label when:{{ sum(row.qty * row.price) > 10000 }} | Payable in two instalments: 50% on receipt, 50% in 60 days.
+  rect at:110mm,4mm size:70mm,26mm color:#c5ccd6
+  text at:114mm,6mm size:30mm,6mm style:td | Net
+  text at:144mm,6mm size:32mm,6mm style:td align:right | {{ sum(row.qty * row.price) | money }}
+  text at:114mm,12mm size:30mm,6mm style:td | VAT 20%
+  text at:144mm,12mm size:32mm,6mm style:td align:right | {{ round(sum(row.qty * row.price) * 0.2, 2) | money }}
+  line at:114mm,19mm to:176mm,19mm color:#1f4e79
+  text at:114mm,21mm size:30mm,7mm style:td font:bold font-size:11pt | Total
+  text at:138mm,21mm size:38mm,7mm style:td font:bold font-size:11pt align:right | {{ if(doc.currency = 'GBP', '£', doc.currency & ' ') }}{{ round(sum(row.qty * row.price) * 1.2, 2) | money }}
+
+@band page-footer h:8mm
+  text at:0mm,3mm size:90mm,5mm style:label when:{{ page.number < page.total }} | Continued on the next page
+  text at:90mm,3mm size:90mm,5mm style:label align:right | Page {{ page.number }} of {{ page.total }}

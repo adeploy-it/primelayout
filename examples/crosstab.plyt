@@ -1,0 +1,81 @@
+#primelayout 0.2
+
+// Le vendite di sales.json viste per righe e per colonne: chi compra e in
+// quale mese, quanto pesa ogni articolo in ogni regione, e il dettaglio di
+// ogni regione. Righe e colonne nascono dai dati.
+
+@meta
+  title: Vendite {{ doc.year }} per mese, articolo e regione
+  lang: it
+  locale: it-IT
+
+@font bold
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+  style: bold
+
+@font body
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+
+@style cell
+  font: body
+  size: 7.5pt
+  color: #1b1d1c
+
+@style label
+  font: body
+  size: 8pt
+  color: #6b7280
+
+@style section
+  font: bold
+  size: 11pt
+  color: #1f4a35
+  role: h2
+
+@style strong
+  font: bold
+  size: 7.5pt
+  color: #1f4a35
+
+@style title
+  font: bold
+  size: 18pt
+  role: h1
+
+@page
+  size: A4
+  margin: 15mm
+
+@data sales
+  source: {{ doc.sales }}
+  group: region by:{{ row.region }}
+  sort: {{ row.date }}
+
+@band report-header h:62mm
+  text at:0mm,0mm size:180mm,9mm style:title | Vendite {{ doc.year }}
+  text at:0mm,13mm size:180mm,6mm style:section | Clienti e mesi
+  crosstab at:0mm,20mm size:180mm,36mm source:{{ data.sales }} style:cell head:strong totals:strong head-fill:#e8efeb total-fill:#f4f7f5
+    row by:{{ row.region }} total:{{ 'Totale' }} | Regione
+    row by:{{ row.customer }} order:{{ sum(row.amount) }} desc total:{{ 'Totale ' & row.region }} | Cliente
+    column by:{{ row.date | date('mm') }} total:{{ 'Anno' }}
+    value of:{{ sum(row.amount) | money(0) }}
+
+@band report-header h:44mm
+  text at:0mm,0mm size:180mm,6mm style:section | Articoli in ogni regione
+  crosstab at:0mm,7mm size:180mm,30mm source:{{ data.sales }} stretch style:cell head:strong totals:strong head-fill:#e8efeb total-fill:#f4f7f5
+    row by:{{ row.item }} order:{{ sum(row.amount) }} desc total:{{ 'Totale' }} | Articolo
+    column by:{{ row.region }} total:{{ 'Tutte' }}
+    value of:{{ sum(row.amount) | money(0) }} | Importo
+    value of:{{ sum(row.amount) }} share:column | Quota
+
+@band group-header region h:40mm
+  text at:0mm,0mm size:180mm,6mm style:section | {{ row.region }}
+  crosstab at:0mm,7mm size:120mm,28mm stretch style:cell head:strong totals:strong
+    row by:{{ row.customer }} total:{{ 'Totale' }} | Cliente
+    value of:{{ count() }} | Vendite
+    value of:{{ avg(row.amount) | money }} | Media
+    value of:{{ sum(row.amount) | money }} | Importo
+    value of:{{ sum(row.amount) }} share:column | Quota
+
+@band page-footer h:6mm
+  text at:0mm,2mm size:180mm,4mm style:label align:right | Pagina {{ page.number }} di {{ page.total }}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide – PrimeLayout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to design a printable report from JSON data with PrimeLayout.">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header><a href="./">PrimeLayout</a></header>
+<main>
+<h1>Guide</h1>
+<p class="lead">From a JSON file to a finished PDF. You need a computer with a mouse and a recent browser.</p>
+<img src="designer.png" alt="The designer: fields on the left, the page in the middle, properties on the right" width="1440" height="900">
+
+<h2 id="data">Your data</h2>
+<p>PrimeLayout reads one JSON file. The usual shape is an object with some values of its own and one or more lists of records:</p>
+<pre><code>{
+  "company": "ACME Ltd",
+  "date": "2026-08-28",
+  "orders": [
+    { "customer": "Russell Ltd", "item": "Training", "amount": 623.96 },
+    { "customer": "Anchor Studio", "item": "Supplies", "amount": 198.03 }
+  ]
+}</code></pre>
+<p>A plain list of records works too: <code>[ { … }, { … } ]</code>.</p>
+<table>
+<tr><th>What</th><th>How to write it</th></tr>
+<tr><td>Numbers</td><td>Without quotes or thousands separators: <code>1234.5</code></td></tr>
+<tr><td>Dates</td><td>As text, year first: <code>"2026-08-28"</code></td></tr>
+<tr><td>Yes or no</td><td><code>true</code> or <code>false</code></td></tr>
+<tr><td>Pictures</td><td>A PNG or JPEG as base64 text or a <code>data:</code> URL. Web addresses are not loaded.</td></tr>
+<tr><td>Missing values</td><td><code>null</code>, or leave the key out: the report prints a gap</td></tr>
+</table>
+<p>Give every record of a list the same keys: the fields on offer are learned from the first 50. A list inside a record, such as the contacts of a customer, is printed with a subreport.</p>
+<p>Spreadsheets and databases must be converted to JSON first.</p>
+
+<h2>Your first report</h2>
+<ol>
+<li>Choose <b>Help → Getting started</b>, then <b>Choose a JSON file…</b>. A blank page opens and your fields are listed on the left.</li>
+<li>Drag a field of your list into the <b>Detail</b> section. It prints once for every record.</li>
+<li>Drag the same number into the <b>Report footer</b> and it becomes a total.</li>
+<li>Use <b>Text</b> in the toolbar for titles and column headings, and draw where you want them.</li>
+<li>Open <b>Preview</b> to see every page as it will print, then <b>Export → Export PDF</b>.</li>
+</ol>
+
+<h2>Sections</h2>
+<p>A page is made of horizontal sections. Drag the lower edge of one to change its height, and add more with <b>Section</b>.</p>
+<table>
+<tr><th>Section</th><th>Prints</th></tr>
+<tr><td>Report header, report footer</td><td>Once, at the beginning and at the end</td></tr>
+<tr><td>Page header, page footer</td><td>On every page</td></tr>
+<tr><td>Group header, group footer</td><td>Around each group</td></tr>
+<tr><td>Detail</td><td>Once for each record</td></tr>
+</table>
+
+<h2>Groups, filters and sorting</h2>
+<p><b>Groups</b> in the toolbar chooses which records print, in what order, and what to group them by. Each group can have a header and a footer; a number dragged into a group footer becomes the total of that group. Groups can stay together, start on a new page, or show only the largest few.</p>
+
+<h2>Formulas</h2>
+<p>Text between double braces is calculated. The <b>Formula editor…</b> lists the fields and functions, and shows mistakes as you type.</p>
+<table>
+<tr><th>Formula</th><th>Result</th></tr>
+<tr><td><code>{{ row.qty * row.price | money }}</code></td><td>A line amount, with two decimals</td></tr>
+<tr><td><code>{{ sum(row.amount) | money }}</code></td><td>A total</td></tr>
+<tr><td><code>{{ doc.date | date('dd/mm/yyyy') }}</code></td><td>A date, in the order you want</td></tr>
+<tr><td><code>{{ if(row.amount &gt; 1000, 'Large', '') }}</code></td><td>A text that depends on a value</td></tr>
+<tr><td><code>Page {{ page.number }} of {{ page.total }}</code></td><td>Page numbers</td></tr>
+</table>
+<p><code>row</code> is the current record, <code>doc</code> the whole file. Decimal and thousands separators follow <b>Number format</b> in the report's properties.</p>
+
+<h2>Charts, crosstabs and subreports</h2>
+<p>Pick <b>Chart</b>, <b>Crosstab</b> or <b>Subreport</b> in the toolbar, draw a rectangle on the page, and set the rest in the properties on the right. The templates in <b>File</b> show one of each at work.</p>
+
+<h2 id="saving">Saving your work</h2>
+<p>Your work is kept in this browser while you edit. To keep it for good, or to use it on another computer, press <b>Save</b>: you get two files, the report (<code>.plyt</code>) and its data (<code>.json</code>). Open both together with <b>File → Open…</b>.</p>
+<p>To print the same report with new data, open the report and then the new JSON file.</p>
+
+<h2>Limits of this beta</h2>
+<ul>
+<li>Every text prints in the Inter typeface. Scripts such as Arabic, Hebrew or Chinese are not supported.</li>
+<li>Error messages about formulas can be technical.</li>
+<li>A few thousand records are quick. With tens of thousands, every change takes some seconds to show.</li>
+</ul>
+
+<h2>Questions and problems</h2>
+<p>Write to <a href="mailto:{{contact}}">{{contact}}</a>. If you can, attach the report file. Do not send data you would not want others to see.</p>
+<p><a href="privacy.html">Privacy</a> · <a href="licenses.txt">Open source licenses</a></p>
+</main>
+</body>
+</html>

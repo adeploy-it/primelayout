@@ -1,0 +1,86 @@
+#primelayout 0.1
+
+// A small but complete report: a header, a table long enough to paginate, a
+// total, and page furniture. Compile it with a font on this machine:
+//
+//   PRIMELAYOUT_FONT=/path/to/Some.ttf \
+//     primelayout render examples/invoice.plyt examples/invoice.json -o out/invoice.pdf
+
+@meta
+  title: Fattura {{ doc.number }}
+  lang: it
+  locale: it-IT
+  author: {{ doc.seller.name }}
+
+// Families, in order of preference — the engine picks the first one this
+// machine has and embeds it in the output. `file: <path>` pins an exact
+// file instead, when a report must not depend on what is installed.
+@font body
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+  style: regular
+
+@style h1
+  font: body
+  size: 18pt
+  color: #111111
+  role: h1
+
+@style intro
+  font: body
+  size: 10.5pt
+  leading: 1.35
+
+@style th
+  font: body
+  size: 9pt
+  color: #444444
+
+@style td
+  font: body
+  size: 10pt
+
+@style small
+  font: body
+  size: 8pt
+  color: #777777
+
+@page
+  size: A4
+  margin: 20mm 18mm 22mm 18mm
+
+@band page-header
+  text style:small | {{ doc.seller.name }} — Fattura {{ doc.number }} del {{ doc.date | date }}
+  rule stroke:0.3pt color:#dddddd
+  space 5mm
+
+@band report-header
+  text style:h1 | Fattura n. {{ doc.number }}
+  space 3mm
+  text style:intro | Cliente: {{ doc.customer.name }} — {{ doc.customer.address | default('indirizzo non fornito') }}
+  space 6mm
+  row header
+    cell w:104mm style:th | Descrizione
+    cell w:20mm style:th align:right | Qta
+    cell w:24mm style:th align:right | Prezzo
+    cell w:26mm style:th align:right | Importo
+  rule stroke:0.5pt color:#999999
+  space 2mm
+
+@band detail source:{{ doc.lines }}
+  row
+    cell w:104mm style:td | {{ row.desc }}
+    cell w:20mm style:td align:right | {{ row.qty | num(0) }}
+    cell w:24mm style:td align:right | {{ row.price | money }}
+    cell w:26mm style:td align:right | {{ row.amount | money }}
+  space 1.5mm
+
+@band report-footer over:{{ doc.lines }}
+  space 2mm
+  rule stroke:0.5pt color:#999999
+  space 3mm
+  text style:td align:right | Righe: {{ count() }} — Totale: {{ sum(row.amount) | money }} {{ doc.currency }}
+
+@band page-footer
+  rule stroke:0.3pt color:#dddddd
+  space 2mm
+  text style:small align:right | Pagina {{ page.number }} di {{ page.total }}

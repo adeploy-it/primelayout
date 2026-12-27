@@ -1,0 +1,509 @@
+{
+  "year": 2026,
+  "sales": [
+    {
+      "region": "Midlands",
+      "customer": "Greenway plc",
+      "date": "2026-01-21",
+      "item": "Training",
+      "amount": 2357.53
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-01-07",
+      "item": "Consulting",
+      "amount": 1713.22
+    },
+    {
+      "region": "South East",
+      "customer": "Milton Works",
+      "date": "2026-01-05",
+      "item": "Annual licence",
+      "amount": 1863.1
+    },
+    {
+      "region": "Wales",
+      "customer": "Cardiff Foods",
+      "date": "2026-01-23",
+      "item": "Training",
+      "amount": 1255.49
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-01-24",
+      "item": "Supplies",
+      "amount": 1526.45
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-01-06",
+      "item": "Installation",
+      "amount": 1805.78
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-02-03",
+      "item": "Installation",
+      "amount": 949.76
+    },
+    {
+      "region": "Midlands",
+      "customer": "Birch Printworks",
+      "date": "2026-02-11",
+      "item": "Installation",
+      "amount": 757.83
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-02-06",
+      "item": "Training",
+      "amount": 414.62
+    },
+    {
+      "region": "Midlands",
+      "customer": "Birch Printworks",
+      "date": "2026-02-22",
+      "item": "Support",
+      "amount": 379.28
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-02-14",
+      "item": "Installation",
+      "amount": 1725.45
+    },
+    {
+      "region": "Wales",
+      "customer": "Cardiff Foods",
+      "date": "2026-02-24",
+      "item": "Supplies",
+      "amount": 1116.0
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-03-07",
+      "item": "Training",
+      "amount": 2119.33
+    },
+    {
+      "region": "Midlands",
+      "customer": "Aurora Hotel",
+      "date": "2026-03-03",
+      "item": "Support",
+      "amount": 1987.64
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-03-22",
+      "item": "Supplies",
+      "amount": 1032.07
+    },
+    {
+      "region": "Midlands",
+      "customer": "Birch Printworks",
+      "date": "2026-03-15",
+      "item": "Annual licence",
+      "amount": 1894.47
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-03-18",
+      "item": "Supplies",
+      "amount": 198.03
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-03-23",
+      "item": "Support",
+      "amount": 2130.06
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-04-27",
+      "item": "Annual licence",
+      "amount": 1083.72
+    },
+    {
+      "region": "Midlands",
+      "customer": "Greenway plc",
+      "date": "2026-04-13",
+      "item": "Installation",
+      "amount": 1664.44
+    },
+    {
+      "region": "Midlands",
+      "customer": "Aurora Hotel",
+      "date": "2026-04-01",
+      "item": "Consulting",
+      "amount": 448.78
+    },
+    {
+      "region": "Scotland",
+      "customer": "Glen Cellars",
+      "date": "2026-04-16",
+      "item": "Supplies",
+      "amount": 1488.46
+    },
+    {
+      "region": "Midlands",
+      "customer": "Birch Printworks",
+      "date": "2026-04-12",
+      "item": "Supplies",
+      "amount": 904.7
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-04-07",
+      "item": "Consulting",
+      "amount": 277.11
+    },
+    {
+      "region": "Midlands",
+      "customer": "Greenway plc",
+      "date": "2026-05-02",
+      "item": "Installation",
+      "amount": 385.51
+    },
+    {
+      "region": "Midlands",
+      "customer": "Aurora Hotel",
+      "date": "2026-05-09",
+      "item": "Support",
+      "amount": 1987.64
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-05-28",
+      "item": "Consulting",
+      "amount": 2465.9
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-05-18",
+      "item": "Supplies",
+      "amount": 2326.08
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-05-15",
+      "item": "Supplies",
+      "amount": 2279.91
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-05-19",
+      "item": "Training",
+      "amount": 2349.84
+    },
+    {
+      "region": "Scotland",
+      "customer": "Glen Cellars",
+      "date": "2026-06-02",
+      "item": "Installation",
+      "amount": 650.85
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-06-03",
+      "item": "Installation",
+      "amount": 477.91
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-06-23",
+      "item": "Supplies",
+      "amount": 2122.68
+    },
+    {
+      "region": "Wales",
+      "customer": "Cardiff Foods",
+      "date": "2026-06-11",
+      "item": "Support",
+      "amount": 850.57
+    },
+    {
+      "region": "Scotland",
+      "customer": "Glen Cellars",
+      "date": "2026-06-21",
+      "item": "Installation",
+      "amount": 979.85
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-06-16",
+      "item": "Support",
+      "amount": 985.08
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-07-08",
+      "item": "Supplies",
+      "amount": 360.24
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-07-17",
+      "item": "Support",
+      "amount": 770.17
+    },
+    {
+      "region": "Midlands",
+      "customer": "Aurora Hotel",
+      "date": "2026-07-01",
+      "item": "Consulting",
+      "amount": 1382.83
+    },
+    {
+      "region": "Midlands",
+      "customer": "Aurora Hotel",
+      "date": "2026-07-05",
+      "item": "Supplies",
+      "amount": 612.7
+    },
+    {
+      "region": "Scotland",
+      "customer": "Glen Cellars",
+      "date": "2026-07-08",
+      "item": "Support",
+      "amount": 425.21
+    },
+    {
+      "region": "South East",
+      "customer": "Milton Works",
+      "date": "2026-07-19",
+      "item": "Annual licence",
+      "amount": 181.91
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-08-17",
+      "item": "Consulting",
+      "amount": 237.72
+    },
+    {
+      "region": "Scotland",
+      "customer": "Glen Cellars",
+      "date": "2026-08-10",
+      "item": "Training",
+      "amount": 1202.39
+    },
+    {
+      "region": "Midlands",
+      "customer": "Greenway plc",
+      "date": "2026-08-03",
+      "item": "Consulting",
+      "amount": 937.44
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-08-19",
+      "item": "Consulting",
+      "amount": 548.51
+    },
+    {
+      "region": "South East",
+      "customer": "Milton Works",
+      "date": "2026-08-23",
+      "item": "Support",
+      "amount": 1051.38
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-08-21",
+      "item": "Training",
+      "amount": 1574.94
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-09-19",
+      "item": "Training",
+      "amount": 1305.26
+    },
+    {
+      "region": "South East",
+      "customer": "Milton Works",
+      "date": "2026-09-02",
+      "item": "Supplies",
+      "amount": 1611.09
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-09-18",
+      "item": "Supplies",
+      "amount": 1538.71
+    },
+    {
+      "region": "Wales",
+      "customer": "Cardiff Foods",
+      "date": "2026-09-08",
+      "item": "Annual licence",
+      "amount": 104.43
+    },
+    {
+      "region": "Midlands",
+      "customer": "Greenway plc",
+      "date": "2026-09-18",
+      "item": "Consulting",
+      "amount": 871.69
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-09-24",
+      "item": "Consulting",
+      "amount": 910.45
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-10-26",
+      "item": "Annual licence",
+      "amount": 2247.21
+    },
+    {
+      "region": "South East",
+      "customer": "Milton Works",
+      "date": "2026-10-07",
+      "item": "Training",
+      "amount": 556.3
+    },
+    {
+      "region": "South East",
+      "customer": "Anchor Studio",
+      "date": "2026-10-19",
+      "item": "Annual licence",
+      "amount": 1978.82
+    },
+    {
+      "region": "Midlands",
+      "customer": "Birch Printworks",
+      "date": "2026-10-28",
+      "item": "Support",
+      "amount": 1181.63
+    },
+    {
+      "region": "Midlands",
+      "customer": "Birch Printworks",
+      "date": "2026-10-01",
+      "item": "Consulting",
+      "amount": 1489.53
+    },
+    {
+      "region": "South East",
+      "customer": "Milton Works",
+      "date": "2026-10-07",
+      "item": "Supplies",
+      "amount": 962.87
+    },
+    {
+      "region": "Midlands",
+      "customer": "Greenway plc",
+      "date": "2026-11-02",
+      "item": "Installation",
+      "amount": 1894.82
+    },
+    {
+      "region": "South East",
+      "customer": "Russell Ltd",
+      "date": "2026-11-19",
+      "item": "Support",
+      "amount": 2068.47
+    },
+    {
+      "region": "Scotland",
+      "customer": "Glen Cellars",
+      "date": "2026-11-02",
+      "item": "Annual licence",
+      "amount": 1038.16
+    },
+    {
+      "region": "Wales",
+      "customer": "Cardiff Foods",
+      "date": "2026-11-25",
+      "item": "Consulting",
+      "amount": 1997.1
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-11-05",
+      "item": "Annual licence",
+      "amount": 776.79
+    },
+    {
+      "region": "Wales",
+      "customer": "Cardiff Foods",
+      "date": "2026-11-06",
+      "item": "Installation",
+      "amount": 603.6
+    },
+    {
+      "region": "Midlands",
+      "customer": "Aurora Hotel",
+      "date": "2026-12-05",
+      "item": "Annual licence",
+      "amount": 858.2
+    },
+    {
+      "region": "Midlands",
+      "customer": "Birch Printworks",
+      "date": "2026-12-21",
+      "item": "Supplies",
+      "amount": 1888.43
+    },
+    {
+      "region": "South East",
+      "customer": "Milton Works",
+      "date": "2026-12-27",
+      "item": "Training",
+      "amount": 1682.35
+    },
+    {
+      "region": "Wales",
+      "customer": "Cardiff Foods",
+      "date": "2026-12-28",
+      "item": "Training",
+      "amount": 475.68
+    },
+    {
+      "region": "Scotland",
+      "customer": "Glen Cellars",
+      "date": "2026-12-13",
+      "item": "Support",
+      "amount": 1864.54
+    },
+    {
+      "region": "Scotland",
+      "customer": "Baker & Sons",
+      "date": "2026-12-26",
+      "item": "Consulting",
+      "amount": 246.13
+    }
+  ]
+}

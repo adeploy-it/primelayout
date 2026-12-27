@@ -1,0 +1,183 @@
+{
+  "number": "001/2026",
+  "date": "2026-08-28",
+  "currency": "EUR",
+  "seller": {
+    "name": "ACME S.r.l.",
+    "vat": "IT01234567890"
+  },
+  "customer": {
+    "name": "Rossi Costruzioni S.p.A.",
+    "address": "Via Garibaldi 14, 20121 Milano"
+  },
+  "lines": [
+    {
+      "sku": "SRV-100",
+      "desc": "Consulenza backend — analisi requisiti",
+      "qty": 4,
+      "price": 55.0,
+      "amount": 220.0
+    },
+    {
+      "sku": "SRV-101",
+      "desc": "Sviluppo API di fatturazione",
+      "qty": 7,
+      "price": 62.0,
+      "amount": 434.0
+    },
+    {
+      "sku": "SRV-102",
+      "desc": "Code review e hardening",
+      "qty": 10,
+      "price": 69.0,
+      "amount": 690.0
+    },
+    {
+      "sku": "SRV-103",
+      "desc": "Migrazione schema database",
+      "qty": 13,
+      "price": 76.0,
+      "amount": 988.0
+    },
+    {
+      "sku": "SRV-104",
+      "desc": "Integrazione gateway pagamenti",
+      "qty": 16,
+      "price": 83.0,
+      "amount": 1328.0
+    },
+    {
+      "sku": "SRV-105",
+      "desc": "Test di carico e profiling",
+      "qty": 19,
+      "price": 90.0,
+      "amount": 1710.0
+    },
+    {
+      "sku": "SRV-106",
+      "desc": "Documentazione tecnica",
+      "qty": 5,
+      "price": 97.0,
+      "amount": 485.0
+    },
+    {
+      "sku": "SRV-107",
+      "desc": "Formazione team (2 giornate)",
+      "qty": 8,
+      "price": 59.0,
+      "amount": 472.0
+    },
+    {
+      "sku": "SRV-108",
+      "desc": "Supporto post-rilascio",
+      "qty": 11,
+      "price": 66.0,
+      "amount": 726.0
+    },
+    {
+      "sku": "SRV-109",
+      "desc": "Refactoring modulo autenticazione",
+      "qty": 14,
+      "price": 73.0,
+      "amount": 1022.0
+    },
+    {
+      "sku": "SRV-110",
+      "desc": "Setup pipeline CI",
+      "qty": 17,
+      "price": 80.0,
+      "amount": 1360.0
+    },
+    {
+      "sku": "SRV-111",
+      "desc": "Monitoraggio e alerting",
+      "qty": 20,
+      "price": 87.0,
+      "amount": 1740.0
+    },
+    {
+      "sku": "SRV-112",
+      "desc": "Ottimizzazione query lente",
+      "qty": 6,
+      "price": 94.0,
+      "amount": 564.0
+    },
+    {
+      "sku": "SRV-113",
+      "desc": "Implementazione export contabile",
+      "qty": 9,
+      "price": 56.0,
+      "amount": 504.0
+    },
+    {
+      "sku": "SRV-114",
+      "desc": "Gestione ruoli e permessi",
+      "qty": 12,
+      "price": 63.0,
+      "amount": 756.0
+    },
+    {
+      "sku": "SRV-115",
+      "desc": "Bugfix segnalazioni cliente",
+      "qty": 15,
+      "price": 70.0,
+      "amount": 1050.0
+    },
+    {
+      "sku": "SRV-116",
+      "desc": "Aggiornamento dipendenze",
+      "qty": 18,
+      "price": 77.0,
+      "amount": 1386.0
+    },
+    {
+      "sku": "SRV-117",
+      "desc": "Backup e disaster recovery",
+      "qty": 4,
+      "price": 84.0,
+      "amount": 336.0
+    },
+    {
+      "sku": "SRV-118",
+      "desc": "Analisi sicurezza applicativa",
+      "qty": 7,
+      "price": 91.0,
+      "amount": 637.0
+    },
+    {
+      "sku": "SRV-119",
+      "desc": "Revisione architettura eventi",
+      "qty": 10,
+      "price": 98.0,
+      "amount": 980.0
+    },
+    {
+      "sku": "SRV-120",
+      "desc": "Automazione rilasci",
+      "qty": 13,
+      "price": 60.0,
+      "amount": 780.0
+    },
+    {
+      "sku": "SRV-121",
+      "desc": "Manutenzione evolutiva marzo",
+      "qty": 16,
+      "price": 67.0,
+      "amount": 1072.0
+    },
+    {
+      "sku": "SRV-122",
+      "desc": "Manutenzione evolutiva aprile",
+      "qty": 19,
+      "price": 74.0,
+      "amount": 1406.0
+    },
+    {
+      "sku": "SRV-123",
+      "desc": "Chiusura progetto e handover",
+      "qty": 5,
+      "price": 81.0,
+      "amount": 405.0
+    }
+  ]
+}

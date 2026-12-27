@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/primelayout-core",
+  "crates/primelayout-cli",
+  "crates/primelayout-design",
+  "crates/primelayout-studio",
+  "crates/primelayout-wasm",
+  "crates/primelayout-desktop",
+]
+# The desktop app needs a system webview (WebView2 on Windows, WebKitGTK on
+# Linux) to build. Plain `cargo build` / `cargo test` leave it out so the
+# engine builds anywhere; build it with `-p primelayout-desktop`. The wasm
+# crate only makes sense for its own target (see `ui/README.md`).
+default-members = [
+  "crates/primelayout-core",
+  "crates/primelayout-cli",
+  "crates/primelayout-design",
+  "crates/primelayout-studio",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+authors = ["PrimeLayout contributors"]
+# krilla needs 1.92; the whole workspace follows the strictest crate rather
+# than keeping several floors.
+rust-version = "1.92"
+repository = "https://github.com/adeploy-it/primelayout"
+keywords = ["report", "template", "pdf", "html", "layout"]
+categories = ["template-engine", "text-processing"]
+
+# A template engine reads a template and a JSON file, both of which arrive
+# from somewhere else. Nothing here needs to reach for `unsafe` to do that.
+# Only the wasm crate allows it, to hand bytes across its boundary.
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.dependencies]
+primelayout-core = { path = "crates/primelayout-core", version = "0.1.0" }
+# The PDF writer: subset fonts, tagged structure, PDF/A when asked. Text is
+# placed glyph by glyph from our own measurement, so its shaping feature
+# (`simple-text`, rustybuzz) stays off.
+krilla = { version = "0.8", default-features = false, features = ["raster-images"] }
+primelayout-design = { path = "crates/primelayout-design", version = "0.1.0" }
+primelayout-studio = { path = "crates/primelayout-studio", version = "0.1.0" }
+serde_json = "1"
+base64 = "0.22"
+ttf-parser = "0.25"
+clap = { version = "4", default-features = false, features = [
+  "derive",
+  "std",
+  "help",
+  "usage",
+  "error-context",
+  "suggestions",
+] }

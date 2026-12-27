@@ -1,0 +1,123 @@
+#primelayout 0.2
+
+// One sheet for each customer with three subreports: the contacts, which each
+// customer carries, and side by side the orders and the payments due, taken
+// from other lists with a parameter.
+
+@meta
+  title: Customer sheets
+  lang: en
+  locale: en-GB
+
+@font bold
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+  style: bold
+
+@font body
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+
+@style label
+  font: body
+  size: 7.5pt
+  color: #6b7280
+
+@style strong
+  font: bold
+  size: 9pt
+
+@style td
+  font: body
+  size: 9pt
+
+@style title
+  font: bold
+  size: 18pt
+  role: h1
+
+@style customer
+  font: bold
+  size: 13pt
+  color: #1f4a35
+  role: h2
+
+@page
+  size: A4
+  margin: 15mm
+
+@param from
+  type: date
+  label: Orders from
+
+@report contacts
+  @band detail source:{{ doc.contacts }} h:5mm
+    text at:0mm,0mm size:45mm,5mm style:strong | {{ row.person }}
+    text at:47mm,0mm size:40mm,5mm style:td | {{ row.role }}
+    text at:90mm,0mm size:90mm,5mm style:td | {{ row.email }}
+
+@report orders
+  @param customer
+    type: number
+
+  @param from
+    type: date
+
+  @data mine
+    source: {{ doc.orders }}
+    where: {{ row.customer = param.customer and (not param.from or row.date >= param.from) }}
+    group: year by:{{ row.date | date('yyyy') }} repeat
+
+  @band report-header h:6mm
+    text at:0mm,0mm size:80mm,5mm style:strong | Orders
+    text at:60mm,0mm size:50mm,5mm style:label align:right | {{ count(data.mine) }} in all
+
+  @band group-header year h:6mm
+    rect at:0mm,0mm size:112mm,5mm stroke:0pt fill:#e8efeb
+    text at:2mm,0.5mm size:40mm,4mm style:strong | {{ row.date | date('yyyy') }}
+    text at:80mm,0.5mm size:30mm,4mm style:strong align:right | {{ sum(row.amount) | money }}
+
+  @band detail source:{{ data.mine }} h:5mm
+    text at:2mm,0mm size:14mm,5mm style:td | {{ row.number }}
+    text at:18mm,0mm size:20mm,5mm style:td | {{ row.date | date('dd/mm/yyyy') }}
+    text at:40mm,0mm size:42mm,5mm style:td grow | {{ row.item }}
+    text at:85mm,0mm size:25mm,5mm style:td align:right | {{ row.amount | money }}
+
+  @band report-footer h:7mm when:{{ count(data.mine) = 0 }}
+    text at:0mm,0mm size:112mm,5mm style:td color:#6b7280 | No orders.
+
+@report payments
+  @param customer
+    type: number
+
+  @data mine
+    source: {{ doc.payments }}
+    where: {{ row.customer = param.customer }}
+    sort: {{ row.due }}
+
+  @band report-header h:6mm when:{{ count(data.mine) > 0 }}
+    text at:0mm,0mm size:60mm,5mm style:strong | Due
+
+  @band detail source:{{ data.mine }} h:5mm
+    text at:0mm,0mm size:25mm,5mm style:td | {{ row.due | date('dd/mm/yyyy') }}
+    text at:30mm,0mm size:30mm,5mm style:td align:right | {{ row.amount | money }}
+
+  @band report-footer over:{{ data.mine }} h:8mm when:{{ count(data.mine) > 0 }}
+    line at:0mm,1mm to:60mm,1mm stroke:0.5pt color:#1f4a35
+    text at:0mm,2mm size:25mm,5mm style:strong | Total
+    text at:30mm,2mm size:30mm,5mm style:strong align:right | {{ sum(row.amount) | money }}
+
+@band report-header h:14mm
+  text at:0mm,0mm size:180mm,9mm style:title | Customer sheets
+
+@band detail source:{{ doc.customers }} h:34mm
+  line at:0mm,0mm to:180mm,0mm stroke:0.75pt color:#1f4a35
+  text at:0mm,2mm size:120mm,6mm style:customer | {{ row.name }}
+  text at:130mm,3mm size:50mm,5mm style:label align:right | {{ row.city }}
+  subreport at:0mm,9mm size:180mm,5mm report:contacts data:{{ row }}
+  subreport at:0mm,17mm size:112mm,12mm report:orders
+    param customer of:{{ row.id }}
+    param from of:{{ param.from }}
+  subreport at:120mm,17mm size:60mm,12mm report:payments
+    param customer of:{{ row.id }}
+
+@band page-footer h:8mm
+  text at:0mm,4mm size:180mm,4mm style:label align:right | Page {{ page.number }} of {{ page.total }}

@@ -1,0 +1,111 @@
+#primelayout 0.2
+
+// Sales by region and customer: parameters, a filter, two groups with their
+// totals, the regions from the one that sells most, a running total for each,
+// and the amount carried from page to page.
+
+@meta
+  title: Sales {{ doc.year }}
+  lang: en
+  locale: en-GB
+
+@font bold
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+  style: bold
+
+@font body
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+
+@style label
+  font: body
+  size: 7.5pt
+  color: #6b7280
+
+@style strong
+  font: bold
+  size: 9pt
+
+@style td
+  font: body
+  size: 9pt
+
+@style title
+  font: bold
+  size: 18pt
+  role: h1
+
+@style region
+  font: bold
+  size: 12pt
+  color: #1f4a35
+  role: h2
+
+@page
+  size: A4
+  margin: 15mm
+
+@param min
+  type: number
+  label: Minimum amount
+  default: 0
+
+@param region
+  label: Only this region
+
+@param from
+  type: date
+  label: From
+
+@param top
+  type: number
+  label: How many regions
+
+@data sales
+  source: {{ doc.sales }}
+  where: {{ row.amount >= param.min and (not param.region or row.region = param.region) and (not param.from or row.date >= param.from) }}
+  group: region by:{{ row.region }} order:{{ sum(row.amount) }} desc first:{{ param.top }} repeat
+  group: customer by:{{ row.customer }} together
+  sort: {{ row.date }}
+
+@band report-header h:22mm
+  text at:0mm,0mm size:120mm,9mm style:title | Sales {{ doc.year }}
+  text at:0mm,11mm size:180mm,5mm style:label | {{ count(data.sales) }} sales out of {{ count(row.amount, doc.sales) }}
+
+@band group-header region h:15mm
+  text at:0mm,2mm size:120mm,6mm style:region | {{ row.region }}
+  text at:0mm,9mm size:25mm,4mm style:label | Date
+  text at:27mm,9mm size:80mm,4mm style:label | Item
+  text at:115mm,9mm size:30mm,4mm style:label align:right | Amount
+  text at:150mm,9mm size:30mm,4mm style:label align:right | Running total
+  line at:0mm,13.5mm to:180mm,13.5mm stroke:0.5pt color:#1f4a35
+
+@band group-header customer h:6mm
+  text at:0mm,1mm size:120mm,4mm style:strong | {{ row.customer }}
+
+@band detail source:{{ data.sales }} h:5mm
+  text at:0mm,0mm size:25mm,5mm style:td | {{ row.date | date('dd/mm/yyyy') }}
+  text at:27mm,0mm size:85mm,5mm style:td grow | {{ row.item }}
+  text at:115mm,0mm size:30mm,5mm style:td align:right | {{ row.amount | money }}
+  text at:150mm,0mm size:30mm,5mm style:label align:right | {{ running(row.amount, group.region) | money }}
+
+@band group-footer customer h:7mm
+  line at:85mm,0.5mm to:145mm,0.5mm stroke:0.25pt color:#c3cac6
+  text at:35mm,1mm size:75mm,5mm style:label align:right | Total {{ row.customer }}
+  text at:115mm,1mm size:30mm,5mm style:strong align:right | {{ sum(row.amount) | money }}
+
+@band group-footer region h:12mm
+  rect at:0mm,1mm size:180mm,7mm stroke:0pt fill:#e8efeb
+  text at:2mm,2.5mm size:100mm,5mm style:strong | Total {{ row.region }}, {{ round(sum(row.amount) * 100 / sum(row.amount, data.sales), 1) }}% of the total
+  text at:148mm,2.5mm size:30mm,5mm style:strong align:right | {{ sum(row.amount) | money }}
+
+@band report-footer over:{{ data.sales }} h:14mm
+  rect at:0mm,2mm size:180mm,9mm stroke:0pt fill:#1f4a35
+  text at:4mm,4.5mm size:80mm,5mm style:strong color:#ffffff | Grand total
+  text at:138mm,4.5mm size:40mm,5mm style:strong color:#ffffff align:right | {{ sum(row.amount) | money }}
+
+@band page-header over:{{ data.sales }} h:7mm when:{{ page.number > 1 }}
+  text at:100mm,0mm size:80mm,4mm style:label align:right | Brought forward {{ running(row.amount) | money }}
+
+@band page-footer over:{{ data.sales }} h:8mm
+  text at:0mm,4mm size:90mm,4mm style:label when:{{ page.number < page.total }} | Carried forward {{ running(row.amount) | money }}
+  text at:90mm,4mm size:90mm,4mm style:label align:right | Page {{ page.number }} of {{ page.total }}

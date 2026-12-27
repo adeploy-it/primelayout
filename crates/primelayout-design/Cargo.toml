@@ -1,0 +1,18 @@
+[package]
+name = "primelayout-design"
+description = "What the PrimeLayout designer asks the engine, the same on the desktop and in the browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+primelayout-core.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

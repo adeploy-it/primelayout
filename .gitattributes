@@ -1,0 +1,6 @@
+# Templates are line-oriented and compared byte-for-byte.
+* text=auto eol=lf
+*.plyt text eol=lf
+*.ttf binary
+*.otf binary
+*.pdf binary
