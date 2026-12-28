@@ -1,0 +1,39 @@
+#primelayout 0.2
+
+@meta
+  title: Invoice {{ doc.number }}
+  lang: en
+  locale: en-GB
+
+@font body
+  family: Inter, Segoe UI, Helvetica, Arial, DejaVu Sans, Liberation Sans
+
+@style h1
+  font: body
+  size: 18pt
+  role: h1
+
+@style text
+  font: body
+  size: 10pt
+
+@page
+  size: A4
+  margin: 20mm
+
+@band report-header
+  text style:h1 | Invoice {{ doc.number }}
+  space 6mm
+
+@band detail source:{{ doc.lines }}
+  row
+    cell w:100mm style:text | {{ row.desc }}
+    cell w:20mm  style:text align:right | {{ row.qty | num(0) }}
+    cell w:30mm  style:text align:right | {{ row.amount | money }}
+
+@band report-footer
+  rule
+  text style:text align:right | Total: {{ sum(row.amount) | money }}
+
+@band page-footer
+  text style:text align:right | Page {{ page.number }} of {{ page.total }}
