@@ -1,8 +1,9 @@
 # The API
 
 `primelayout-api` is the engine as an HTTP service: a template and its data
-in, the finished PDF or HTML out. It keeps nothing of what it is sent, and
-anyone can call it, from a server or from a web page.
+in, the finished PDF or HTML out. Ours is at
+<https://api.primelayout.adeploy.it>, open to anyone, from a server or from a
+web page, without a key; or [run your own](#running-your-own).
 
 ## Making a report
 
@@ -27,13 +28,13 @@ jq -n --rawfile template examples/first.plyt '{
   template: $template,
   data: { number: "7/2026", lines: [{ desc: "Hosting", qty: 2, amount: 80 }] }
 }' | curl --fail-with-body -o invoice.pdf \
-  -H 'Content-Type: application/json' -d @- http://127.0.0.1:8080/v1/render
+  -H 'Content-Type: application/json' -d @- https://api.primelayout.adeploy.it/v1/render
 ```
 
 and in JavaScript:
 
 ```js
-const answer = await fetch('http://127.0.0.1:8080/v1/render', {
+const answer = await fetch('https://api.primelayout.adeploy.it/v1/render', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ template, data, format: 'pdf' }),
@@ -85,6 +86,22 @@ version and where its source is.
 
 An IPv6 address counts as its whole /64. The limits of the engine
 ([SPEC.md §9](../SPEC.md#9-limits)) hold as well.
+
+Ours has these limits, and makes two reports at once in all. It comes with no
+promise that it is always there: what your work depends on is better on a
+server of yours.
+
+## Privacy
+
+To make a report, the service reads the template and the data in memory, and
+forgets them once it has answered: they are not saved, nor written in its logs,
+and neither is the report. Our web server does log each request, to keep the
+service working and safe from abuse: the IP address, the time, the address
+asked for, technical headers such as the browser's name, and the outcome.
+
+Data about people is still sent to a server that is not yours. If you would
+rather not, the designer on the web makes the same reports inside the browser,
+and the service runs on your own machine too.
 
 ## Running your own
 

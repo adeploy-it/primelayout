@@ -97,6 +97,12 @@ async fn talk(config: &Config, request: &[u8]) -> std::io::Result<Answer> {
 
 /// The worker's side: one request from standard input, then the end.
 pub fn main(memory: u64) -> ExitCode {
+    // The message of a panic may quote the text it stumbled on, and that is
+    // somebody's data: where it happened is enough for the log.
+    std::panic::set_hook(Box::new(|panic| match panic.location() {
+        Some(at) => eprintln!("worker: panicked at {at}"),
+        None => eprintln!("worker: panicked"),
+    }));
     if let Err(e) = limit(memory) {
         eprintln!("worker: cannot limit memory: {e}");
         return ExitCode::from(PANICKED as u8);
