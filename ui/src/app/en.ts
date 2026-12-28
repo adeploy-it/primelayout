@@ -16,6 +16,7 @@ export const en: Record<string, string> = {
   'Un file JSON: un elenco di record, o un oggetto che ne contiene.': 'A JSON file: a list of records, or an object that contains some.',
   'Come deve essere fatto': 'What it should look like',
   'Guida': 'Guide',
+  'Codice sorgente e licenza': 'Source code and license',
   'Privacy': 'Privacy',
   'Foglio vuoto': 'Blank page',
   'Scegli il file JSON…': 'Choose a JSON file…',

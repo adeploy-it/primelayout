@@ -254,6 +254,7 @@ export class App {
         label: t('Aiuto'), entries: [
           { label: t('Per iniziare'), run: () => this.welcome()?.show() },
           { label: t('Guida'), run: () => open('guide.html') },
+          { label: t('Codice sorgente e licenza'), run: () => open('https://github.com/adeploy-it/primelayout') },
           { label: t('Privacy'), run: () => open('privacy.html') },
         ],
       }] : []),
