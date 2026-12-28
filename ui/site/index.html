@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PrimeLayout – printable reports from JSON</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A visual designer and a report engine, open source. Design invoices, grouped lists and dashboards over your JSON data, and get PDF and HTML.">
+<meta property="og:title" content="PrimeLayout">
+<meta property="og:description" content="Design printable reports from JSON data. Get PDF and HTML, page for page the same.">
+<meta property="og:image" content="https://primelayout.adeploy.it/designer.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f4a35'/%3E%3Cpath d='M4 4h8M4 8h8M4 12h5' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header class="band">
+<a class="logo" href="./"><svg viewBox="0 0 20 20" width="28" height="28" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#fff"/><path d="M5 5h10M5 10h10M5 15h6" fill="none" stroke="#1f4a35" stroke-width="2"/></svg>PrimeLayout</a>
+<nav aria-label="Main"><a href="guide.html">Guide</a><a href="#api">API</a><a href="https://github.com/adeploy-it/primelayout">Source code</a></nav>
+</header>
+
+<main>
+<section class="band hero">
+<h1>Design printable reports from your JSON data</h1>
+<p>A visual designer and a report engine, open source. Draw an invoice, a sales list or a dashboard over your own data, and get a PDF or a web page with the same pages in it.</p>
+<p class="actions"><a class="main" href="designer.html">Open the designer</a> <a class="other" href="https://github.com/adeploy-it/primelayout">See the source code</a></p>
+<p class="note">Free, in beta. No account: in the designer your reports and data stay in your browser.</p>
+<img src="designer.png" alt="The designer: the fields of the data on the left, a sales dashboard on the page in the middle, the properties on the right" width="1440" height="900">
+</section>
+
+<section class="band">
+<h2>Data and a template in, finished pages out</h2>
+<p class="lead">If you have used Crystal Reports you know the idea: bands, groups, totals, subreports. Here the report is a plain text file, to keep in git, compare and review like the rest of your code. The designer writes it for you, or you write it by hand.</p>
+<div class="steps">
+<figure><figcaption><b>Your data</b>, a JSON file</figcaption><pre tabindex="0"><code>{
+  "number": "7/2026",
+  "lines": [
+    { "desc": "Website hosting, one year",
+      "qty": 1, "amount": 180 },
+    { "desc": "Design hours",
+      "qty": 12, "amount": 720 },
+    { "desc": "Printed brochures",
+      "qty": 500, "amount": 345.5 }
+  ]
+}</code></pre></figure>
+<figure><figcaption><b>The template</b>, here its main part</figcaption><pre tabindex="0"><code>@band report-header
+  text style:h1 | Invoice {{ doc.number }}
+
+@band detail source:{{ doc.lines }}
+  row
+    cell w:120mm | {{ row.desc }}
+    cell w:20mm  | {{ row.qty | num(0) }}
+    cell w:30mm  | {{ row.amount | money }}
+
+@band report-footer over:{{ doc.lines }}
+  rule
+  text | Total: {{ sum(row.amount) | money }}</code></pre></figure>
+<figure><figcaption><b>The page</b>, as PDF or HTML</figcaption><img src="home/first.png" alt="The printed page: Invoice 7/2026, three lines with quantity and amount, and the total" width="1000" height="489" loading="lazy"></figure>
+</div>
+</section>
+
+<section class="band tint">
+<h2>What you can make</h2>
+<p class="lead">These are pages it printed. Each one is a template you can open in the designer and change.</p>
+<ul class="shots">
+<li><img src="home/invoice.png" alt="" width="760" height="608" loading="lazy"><h3>Invoices</h3><p>Lines, VAT and totals, all calculated.</p></li>
+<li><img src="home/sales.png" alt="" width="760" height="608" loading="lazy"><h3>Groups and running totals</h3><p>Subtotals for each region and customer, carried over from page to page.</p></li>
+<li><img src="home/dashboard.png" alt="" width="1000" height="1416" loading="lazy"><h3>Charts</h3><p>Bars, lines and rings, drawn from the same data.</p></li>
+<li><img src="home/crosstab.png" alt="" width="760" height="608" loading="lazy"><h3>Crosstabs</h3><p>Rows and columns that come from the data, over as many pages as they need.</p></li>
+<li><img src="home/customers.png" alt="" width="760" height="608" loading="lazy"><h3>Subreports</h3><p>A sheet for each customer, with orders and payments side by side.</p></li>
+<li><img src="home/catalog.png" alt="" width="760" height="608" loading="lazy"><h3>Pictures and barcodes</h3><p>Photographs, Code 128, EAN and QR codes.</p></li>
+</ul>
+</section>
+
+<section class="band">
+<h2>Why PrimeLayout</h2>
+<dl class="why">
+<div><dt>What you see is what prints</dt><dd>The engine decides every line and every page once, then draws them as PDF and as HTML: the two break in the same places.</dd></div>
+<div><dt>Made for long reports</dt><dd>Groups that stay together, headers repeated on every page, totals carried over.</dd></div>
+<div><dt>PDFs others can read</dt><dd>Real text, headings and tables marked for screen readers, and bookmarks from the groups.</dd></div>
+<div><dt>The same input gives the same file</dt><dd>Byte for byte, with the same fonts. A changed report shows up in a comparison.</dd></div>
+</dl>
+</section>
+
+<section class="band deep" id="api">
+<h2>Three ways to use it</h2>
+<div class="ways">
+<div><h3>In the browser</h3><p>Nothing to install. The engine runs inside the page, so what you open is never uploaded.</p><p><a href="designer.html">Open the designer</a><br><a href="guide.html">Read the guide</a></p></div>
+<div><h3>From your programs</h3><p>Send a template and its data to the HTTP API, get the PDF or the HTML back. It is open to anyone, without a key, up to 30 reports a minute.</p><p>Here your data does travel to our server, which makes the report in memory and does not save it.</p><p><a href="https://github.com/adeploy-it/primelayout/blob/main/docs/API.md">How to call the API</a></p></div>
+<div><h3>On your own computer</h3><p>A command, a local designer and the same API to run yourself. There is no installer yet: you build it with Rust.</p><p><a href="https://github.com/adeploy-it/primelayout#try-it">Build it from the source</a></p></div>
+</div>
+<pre tabindex="0"><code>const answer = await fetch('https://api.primelayout.adeploy.it/v1/render', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ template, data, format: 'pdf' }),
+});
+const pdf = await answer.blob();</code></pre>
+</section>
+
+<section class="band pair">
+<div>
+<h2>Where it stands</h2>
+<p>PrimeLayout is young. What you see here works and is tested, but the template format can still change before version 1.0. Not there yet:</p>
+<ul><li>data from anything but JSON;</li><li>right-to-left scripts, ligatures and fine kerning;</li><li>a ready-made installer.</li></ul>
+<p>Found a problem, or missing something? <a href="https://github.com/adeploy-it/primelayout/issues">Open an issue</a>.</p>
+</div>
+<div>
+<h2>License</h2>
+<p>Free software under the GNU AGPL, version 3, for commercial use too. The reports you make and the templates you write are yours.</p>
+<p>To put PrimeLayout in a closed product, or to offer your changed version online without publishing it, there is a commercial license: write to <a href="mailto:{{contact}}">{{contact}}</a>. <a href="https://github.com/adeploy-it/primelayout/blob/main/LICENSING.md">Licensing in full</a></p>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<p>{{owner}}, {{address}}<br>VAT no. {{vat}} · <a href="mailto:{{contact}}">{{contact}}</a></p>
+<p><a href="designer.html">Designer</a> <a href="guide.html">Guide</a> <a href="privacy.html">Privacy</a> <a href="licenses.txt">Library licenses</a></p>
+</footer>
+</body>
+</html>

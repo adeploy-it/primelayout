@@ -39,11 +39,11 @@ of the data.
 
 @band detail source:{{ doc.lines }}
   row
-    cell w:100mm style:text | {{ row.desc }}
+    cell w:120mm style:text | {{ row.desc }}
     cell w:20mm  style:text align:right | {{ row.qty | num(0) }}
     cell w:30mm  style:text align:right | {{ row.amount | money }}
 
-@band report-footer
+@band report-footer over:{{ doc.lines }}
   rule
   text style:text align:right | Total: {{ sum(row.amount) | money }}
 

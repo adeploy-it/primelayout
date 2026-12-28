@@ -14,7 +14,7 @@ impl Dir {
         let d = Dir(dir);
         d.write("private.txt", "private");
         d.write(
-            "site/index.html",
+            "site/designer.html",
             "<head>\n<title>one</title></head></html>\n",
         );
         d.write("site/engine.wasm", "\0asm");
@@ -85,22 +85,35 @@ fn the_page_knows_its_version_and_any_file_changes_it() {
     let first = text(get(&site, "/api/version"));
     assert_eq!(text(get(&site, "/api/version")), first);
     let mark = format!("<head>\n<meta name=\"version\" content=\"{first}\">");
-    assert!(text(get(&site, "/")).starts_with(&mark));
+    assert!(text(get(&site, "/designer.html")).starts_with(&mark));
 
     dir.write("site/fonts/a.otf", "another font");
     let second = text(get(&site, "/api/version"));
     assert_ne!(first, second);
     dir.write(
-        "site/index.html",
+        "site/designer.html",
         "<head>\n<title>two</title></head></html>\n\n",
     );
     assert_ne!(text(get(&site, "/api/version")), second);
-    assert!(text(get(&site, "/index.html")).contains("two"));
+    assert!(text(get(&site, "/designer")).contains("two"));
+}
+
+#[test]
+fn the_first_page_is_plain_and_pages_answer_without_their_extension() {
+    let dir = Dir::new("home");
+    dir.write("site/index.html", "<head></head>home");
+    dir.write("site/guide.html", "guide");
+    let site = dir.site();
+    assert_eq!(text(get(&site, "/")), "<head></head>home");
+    assert_eq!(text(get(&site, "/index.html")), "<head></head>home");
+    let guide = get(&site, "/guide");
+    assert_eq!(guide.content_type, "text/html; charset=utf-8");
+    assert_eq!(text(guide), "guide");
 }
 
 #[test]
 fn a_page_being_written_has_no_version_yet() {
     let dir = Dir::new("half");
-    dir.write("site/index.html", "<head>\n<title>o");
+    dir.write("site/designer.html", "<head>\n<title>o");
     assert_eq!(get(&dir.site(), "/api/version").status, 503);
 }

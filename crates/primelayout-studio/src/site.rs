@@ -1,4 +1,4 @@
-//! The designer's web site served from its folder, for working on it: the
+//! The web site served from its folder, for working on it: the designer's
 //! page is told which version it is, and asks whether there is a newer one.
 //! Published, the site is plain files on any host and does none of this.
 
@@ -11,6 +11,7 @@ use crate::http::{self, Request, Response};
 use crate::is_ours;
 
 const HEAD: &str = "<head>";
+const DESIGNER: &str = "designer.html";
 
 /// Serve the site in `dir` until the process ends.
 pub fn serve(listener: TcpListener, dir: PathBuf) -> std::io::Result<()> {
@@ -35,7 +36,8 @@ impl Site {
             return Response::text(405, "method not allowed");
         }
         match req.path.split('?').next().unwrap_or_default() {
-            "/" | "/index.html" => self.page(),
+            "/" => self.file("/index.html"),
+            "/designer" | "/designer.html" => self.designer(),
             "/api/version" => match self.version() {
                 Some(v) => Response::text(200, v),
                 None => Response::text(503, "the site is being built"),
@@ -44,10 +46,10 @@ impl Site {
         }
     }
 
-    fn page(&self) -> Response {
+    fn designer(&self) -> Response {
         // The version first: a change in between only means one more reload.
         let version = self.version().unwrap_or_default();
-        match std::fs::read_to_string(self.dir.join("index.html")) {
+        match std::fs::read_to_string(self.dir.join(DESIGNER)) {
             Ok(page) => {
                 let mark = format!("{HEAD}\n<meta name=\"version\" content=\"{version}\">");
                 Response::html(page.replacen(HEAD, &mark, 1))
@@ -64,15 +66,19 @@ impl Site {
         if !name.split('/').all(plain) {
             return Response::text(404, "not found");
         }
-        match std::fs::read(self.dir.join(name)) {
-            Ok(bytes) => Response::bytes(content_type(name), bytes),
-            Err(_) => Response::text(404, "not found"),
+        // `/guide` is `guide.html`, as on the host that publishes the site.
+        let page = format!("{name}.html");
+        for name in [name, &page] {
+            if let Ok(bytes) = std::fs::read(self.dir.join(name)) {
+                return Response::bytes(content_type(name), bytes);
+            }
         }
+        Response::text(404, "not found")
     }
 
     /// What changes when any file does; `None` while the page is half written.
     fn version(&self) -> Option<String> {
-        let page = std::fs::read_to_string(self.dir.join("index.html")).ok()?;
+        let page = std::fs::read_to_string(self.dir.join(DESIGNER)).ok()?;
         if !page.trim_end().ends_with("</html>") {
             return None;
         }
