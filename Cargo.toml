@@ -5,6 +5,7 @@ members = [
   "crates/primelayout-cli",
   "crates/primelayout-design",
   "crates/primelayout-studio",
+  "crates/primelayout-api",
   "crates/primelayout-wasm",
   "crates/primelayout-desktop",
 ]
@@ -17,6 +18,7 @@ default-members = [
   "crates/primelayout-cli",
   "crates/primelayout-design",
   "crates/primelayout-studio",
+  "crates/primelayout-api",
 ]
 
 [workspace.package]

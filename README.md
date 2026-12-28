@@ -51,6 +51,9 @@ cargo run --release -p primelayout-cli -- render ui/site/examples/invoice.plyt u
 
 Change `.pdf` to `.html` for a web page with the same pages in it.
 
+To make reports from your own programs, there is an [HTTP API](docs/API.md):
+send a template and its data, get the PDF or the HTML back.
+
 ## Why PrimeLayout
 
 - **What you see is what prints.** The engine decides every line and every page
@@ -62,9 +65,9 @@ Change `.pdf` to `.html` for a web page with the same pages in it.
   readers, bookmarks from the groups, and only the glyphs in use: the example
   invoice is about 35 KB.
 - **The same input gives the same file**, byte for byte, with the same fonts.
-- **Runs where you need it.** A command, a local designer, a desktop app, or a
-  web page with the engine inside (WebAssembly), where the data never leaves the
-  browser.
+- **Runs where you need it.** A command, an HTTP API, a local designer, a
+  desktop app, or a web page with the engine inside (WebAssembly), where the
+  data never leaves the browser.
 
 ## A report is a text file
 
@@ -106,6 +109,7 @@ template format can still change before 1.0. Not there yet:
 |---|---|
 | [Writing templates](docs/TEMPLATES.md) | Groups, parameters, charts, crosstabs, subreports, by example |
 | [The designer](docs/DESIGNER.md) | On your computer, as a web site, as a desktop app |
+| [The API](docs/API.md) | Reports over HTTP: calling the service, and running your own |
 | [SPEC.md](SPEC.md) | The template language, in full |
 | [How layout works](docs/ENGINE.md) | From template to pages |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Building, testing, sending a change, and what is in each folder |

@@ -1,0 +1,42 @@
+[package]
+name = "primelayout-api"
+description = "PrimeLayout over HTTP: a template and JSON data in, a PDF or HTML report out"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "primelayout-api"
+path = "src/main.rs"
+
+[dependencies]
+primelayout-core.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+# Unlike the studio, this one faces the internet: a server that others have
+# been attacking for years, not the studio's own.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = [
+  "io-util",
+  "macros",
+  "net",
+  "process",
+  "rt-multi-thread",
+  "signal",
+  "sync",
+  "time",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true
