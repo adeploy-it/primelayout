@@ -1,0 +1,36 @@
+# The API on a server of your own, with HTTPS (docs/API.md):
+#
+#   API_DOMAIN=api.example.com docker compose -f deploy/compose.yaml up -d --build
+#
+# Where ports 80 and 443 are taken by a proxy already, start `api` alone and
+# send it the domain, to 127.0.0.1:8080.
+
+services:
+  api:
+    build: ..
+    image: primelayout-api
+    command: ["--client-ip-header", "X-Forwarded-For"]
+    ports: ["127.0.0.1:8080:8080"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Whatever the reports ask for, the rest of the server keeps its memory.
+    mem_limit: 2g
+    logging: &logging
+      options: { max-size: 10m, max-file: "3" }
+
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      API_DOMAIN: ${API_DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    restart: unless-stopped
+    depends_on: [api]
+    logging: *logging
+
+volumes:
+  certificates:

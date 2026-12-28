@@ -105,15 +105,16 @@ docker run -d --restart unless-stopped --read-only --cap-drop ALL \
 Give the machine the memory of `--workers` reports at once: 2 GiB for four.
 
 To open it to the internet, put a reverse proxy in front: it brings HTTPS, and
-keeps away callers that hold a connection open sending nothing. With
-[Caddy](https://caddyserver.com) this is all of it:
+keeps away callers that hold a connection open sending nothing. On a server
+with Docker and a domain that points to it, this starts both, with
+[Caddy](https://caddyserver.com) getting the certificate by itself:
 
+```sh
+API_DOMAIN=api.example.com docker compose -f deploy/compose.yaml up -d --build
 ```
-api.example.com {
-	encode
-	reverse_proxy 127.0.0.1:8080
-}
-```
+
+If the server has a proxy already, start the service alone (`up -d --build api`)
+and send the domain to `127.0.0.1:8080` from there.
 
 Behind a proxy every request seems to come from the proxy, so
 `--client-ip-header` must name the header where it writes the caller's address,
