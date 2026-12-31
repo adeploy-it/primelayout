@@ -1,6 +1,6 @@
-// The designer as a static site: the studio's page, told to run the engine
-// itself and to speak English, with the engine and all of `ui/site` beside it:
-// fonts, examples, the guide and the privacy page.
+// The web site: all of `ui/site`, which is the page that presents the project,
+// the guide, the privacy page, fonts and examples; and the designer, which is
+// the studio's page told to run the engine itself and to speak English.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const at = (path) => new URL(`../../${path}`, import.meta.url);
@@ -18,7 +18,7 @@ swap('<html lang="it">', '<html lang="en">');
 swap('<meta name="engine" content="studio">', '<meta name="engine" content="web">\n<meta name="languages" content="en">\n'
   + '<meta name="description" content="Design printable reports from JSON data in your browser: groups, totals, charts, crosstabs, PDF and HTML export.">');
 swap('img-src data:', "img-src 'self' data:");
-writeFileSync(new URL('index.html', site), html);
+writeFileSync(new URL('designer.html', site), html);
 cpSync(at('target/wasm32-unknown-unknown/release/primelayout_wasm.wasm'), new URL('engine.wasm', site));
 cpSync(at('crates/primelayout-studio/assets/designer-licenses.txt'), new URL('licenses.txt', site));
 
@@ -26,7 +26,7 @@ cpSync(at('crates/primelayout-studio/assets/designer-licenses.txt'), new URL('li
 const known = JSON.parse(readFileSync(at('ui/site.json'), 'utf8'));
 const missing = Object.keys(known).filter((k) => !known[k]);
 const escape = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-for (const name of ['guide.html', 'privacy.html']) {
+for (const name of ['index.html', 'guide.html', 'privacy.html']) {
   const file = new URL(name, site);
   const page = readFileSync(file, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in known)) throw new Error(`${name} asks for ${k}, which ui/site.json does not have`);

@@ -44,7 +44,7 @@ either upload the folder from the dashboard (*Workers & Pages → Create →
 Pages → Upload assets*) or run
 
 ```sh
-npx wrangler pages deploy dist/site --project-name primelayout
+npx wrangler pages deploy dist/site --project-name primelayout --branch main
 ```
 
 `_headers` in it is read by Cloudflare Pages; other hosts ignore it.
@@ -57,14 +57,15 @@ cargo run --release -p primelayout-studio -- --site ui/dist/site
 # → http://127.0.0.1:8787
 ```
 
-After each `npm run site` the open page reloads by itself, when nobody is
+The designer is at `/designer`. After each `npm run site` its open page reloads by itself, when nobody is
 typing or dragging, and goes on from where it was: the report with its unsaved
 changes, undo, the selection, the tab. The server marks the page with its
 version for this (`src/app/reload.ts`); a published site has no mark and never
 asks.
 
-What is only on the site is in `ui/site`: its examples, in English, with the
-pictures the first window shows, the guide and the privacy page. The site
+What is only on the site is in `ui/site`: the page that presents the project
+(`index.html`, `home.css` and the pictures in `home/`), the guide, the privacy
+page, and the examples, in English, with the pictures the first window shows. The site
 speaks English alone; the languages it offers are named in the page's head by
 `scripts/site.mjs`, and without that name the page offers them all.
 

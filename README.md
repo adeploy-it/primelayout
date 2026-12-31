@@ -31,8 +31,11 @@ open and change.
 
 ## Try it
 
-There is no installer yet: you need [Rust](https://rustup.rs) 1.92 or newer.
-The first build takes a few minutes.
+The quickest way is [on the web](https://primelayout.adeploy.it/designer), with
+nothing to install: reports and data stay in your browser.
+
+On your computer there is no installer yet: you need [Rust](https://rustup.rs)
+1.92 or newer. The first build takes a few minutes.
 
 ```sh
 git clone https://github.com/adeploy-it/primelayout
@@ -80,11 +83,11 @@ or once for each record:
 
 @band detail source:{{ doc.lines }}
   row
-    cell w:100mm style:text | {{ row.desc }}
+    cell w:120mm style:text | {{ row.desc }}
     cell w:20mm  style:text align:right | {{ row.qty | num(0) }}
     cell w:30mm  style:text align:right | {{ row.amount | money }}
 
-@band report-footer
+@band report-footer over:{{ doc.lines }}
   rule
   text style:text align:right | Total: {{ sum(row.amount) | money }}
 ```

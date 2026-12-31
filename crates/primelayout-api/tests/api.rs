@@ -89,6 +89,16 @@ async fn a_template_and_its_data_make_a_pdf() {
 }
 
 #[tokio::test]
+async fn the_first_example_adds_up_its_lines() {
+    let body = json!({ "template": TEMPLATE, "format": "html", "data": {
+        "number": "7/2026",
+        "lines": [{ "desc": "a", "qty": 1, "amount": 180 }, { "desc": "b", "qty": 2, "amount": 345.5 }]
+    } });
+    let r = send(&api(config()), post(body.to_string())).await;
+    assert!(String::from_utf8(r.body).unwrap().contains("Total: 525.50"));
+}
+
+#[tokio::test]
 async fn or_an_html_page_that_can_run_nothing() {
     let body = json!({ "template": TEMPLATE, "data": invoice(), "format": "html" });
     let a = render(&api(config()), body).await;

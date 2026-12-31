@@ -1,7 +1,7 @@
 :root { --ink: #16211b; --soft: #4d5450; --line: #d5dcd8; --panel: #f4f6f4; --brand: #1f4a35; --accent: #2f6f4f; }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.6 Inter, 'Segoe UI', system-ui, sans-serif; }
-header { background: var(--brand); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; background: var(--brand); }
 header a { display: inline-block; padding: 12px 20px; color: #fff; font-weight: 700; text-decoration: none; }
 main { max-width: 760px; margin: 0 auto; padding: 28px 20px 72px; }
 h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
