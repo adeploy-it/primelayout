@@ -97,7 +97,9 @@ To make a report, the service reads the template and the data in memory, and
 forgets them once it has answered: they are not saved, nor written in its logs,
 and neither is the report. Our web server does log each request, to keep the
 service working and safe from abuse: the IP address, the time, the address
-asked for, technical headers such as the browser's name, and the outcome.
+asked for, technical headers such as the browser's name, and the outcome. These
+logs are deleted within 30 days. If the service breaks down, the system's own
+error logs may keep the IP address and the headers for longer.
 
 Data about people is still sent to a server that is not yours. If you would
 rather not, the designer on the web makes the same reports inside the browser,
