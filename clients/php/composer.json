@@ -1,0 +1,21 @@
+{
+  "name": "adeploy/primelayout-client",
+  "description": "PDF and HTML reports from a template and JSON data, through the PrimeLayout API",
+  "type": "library",
+  "keywords": ["pdf", "html", "report", "invoice", "template", "json"],
+  "homepage": "https://primelayout.adeploy.it",
+  "license": "AGPL-3.0-only",
+  "authors": [{ "name": "Adriano D'Addiego (ADeploy)" }],
+  "support": {
+    "issues": "https://github.com/adeploy-it/primelayout/issues",
+    "source": "https://github.com/adeploy-it/primelayout/tree/main/clients/php"
+  },
+  "require": {
+    "php": ">=8.2",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": { "PrimeLayout\\Client\\": "src/" }
+  }
+}

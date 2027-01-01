@@ -21,3 +21,13 @@ Thumbs.db
 /ui/node_modules/
 /ui/dist/
 /ui/.angular/
+
+# The client libraries: packages and build output
+/clients/javascript/node_modules/
+/clients/javascript/dist/
+/clients/python/dist/
+/clients/php/vendor/
+/clients/php/composer.lock
+/clients/dotnet/**/bin/
+/clients/dotnet/**/obj/
+__pycache__/

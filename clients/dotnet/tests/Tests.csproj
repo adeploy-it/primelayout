@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <!-- `-p:Library=netstandard2.0` tests the build that .NET Framework gets. -->
+    <Library Condition="'$(Library)' == ''">net8.0</Library>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../PrimeLayout.Client/PrimeLayout.Client.csproj" SetTargetFramework="TargetFramework=$(Library)" />
+  </ItemGroup>
+
+</Project>
