@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- netstandard2.0 is for .NET Framework 4.6.2 and later. -->
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>PrimeLayout.Client</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Adriano D'Addiego (ADeploy)</Authors>
+    <Description>PDF and HTML reports from a template and JSON data, through the PrimeLayout API</Description>
+    <PackageTags>pdf;html;report;invoice;template;json</PackageTags>
+    <PackageProjectUrl>https://primelayout.adeploy.it</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/adeploy-it/primelayout</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md;LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+</Project>

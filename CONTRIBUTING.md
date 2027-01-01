@@ -30,6 +30,10 @@ do, the GPL and the AGPL of others do not. `node scripts/third-party.mjs`
 checks the Rust ones and rewrites `THIRD-PARTY.txt`; run it before
 `npm run build`, which copies it.
 
+For the client libraries, `clients/test.sh` builds the API and runs the tests
+of all four against it; `clients/test.sh python` runs those of one. The
+libraries do the same things under the same names: change them together.
+
 Plain `cargo build` and `cargo test` cover the engine, the CLI and the studio.
 The desktop app needs a system webview (always present on Windows 10 and 11;
 `libwebkit2gtk-4.1-dev` on Linux) and is built with `-p primelayout-desktop`.
@@ -47,5 +51,6 @@ The desktop app needs a system webview (always present on Windows 10 and 11;
 | `crates/primelayout-api`    | The engine as a public HTTP service           |
 | `crates/primelayout-wasm`   | The engine for the designer as a web site     |
 | `ui/`                       | The designer's page (Angular)                 |
+| `clients/`                  | Libraries that call the API from other languages |
 | `crates/primelayout-desktop`| The designer as a desktop app (Tauri)         |
 | `examples/`                 | A first template, two invoices, sales by group, in charts and in crosstabs, a catalogue, customers with subreports |

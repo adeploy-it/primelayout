@@ -74,3 +74,24 @@ jobs:
       - run: npm run build
       - name: The page in the repository is the one built here
         run: git diff --exit-code -- ../crates/primelayout-studio/assets
+
+  clients:
+    name: Client libraries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          rustup update --no-self-update stable
+          rustup default stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      # PHP and Python are those of the machine.
+      - name: Test
+        run: clients/test.sh
+      - name: Test the .NET Standard build
+        run: clients/test.sh dotnet-standard

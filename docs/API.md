@@ -43,6 +43,12 @@ if (!answer.ok) throw new Error((await answer.json()).error.message);
 const pdf = await answer.blob();
 ```
 
+There are [client libraries](../clients) for
+[JavaScript and TypeScript](../clients/javascript),
+[Python](../clients/python), [PHP](../clients/php) and
+[.NET](../clients/dotnet/PrimeLayout.Client), which do this and turn the errors
+below into the language's own. They are not in the public registries yet.
+
 **Every report is set in Inter**, whatever family the template names, as in the
 designer on the web: the service does not read the fonts of its machine, and a
 `file:` in a template is ignored. Pictures travel inside the template or the

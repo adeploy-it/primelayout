@@ -55,7 +55,8 @@ cargo run --release -p primelayout-cli -- render ui/site/examples/invoice.plyt u
 Change `.pdf` to `.html` for a web page with the same pages in it.
 
 To make reports from your own programs, there is an [HTTP API](docs/API.md):
-send a template and its data, get the PDF or the HTML back.
+send a template and its data, get the PDF or the HTML back. [`clients/`](clients)
+has libraries that call it from JavaScript and TypeScript, Python, PHP and .NET.
 
 ## Why PrimeLayout
 
