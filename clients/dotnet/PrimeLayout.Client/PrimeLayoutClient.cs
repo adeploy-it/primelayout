@@ -141,12 +141,13 @@ public sealed class PrimeLayoutClient : IDisposable
         {
             using var json = JsonDocument.Parse(body);
             var error = json.RootElement.GetProperty("error");
+            var message = error.GetProperty("message").GetString()!;
+            int? line = error.TryGetProperty("line", out var on) ? on.GetInt32() : null;
             refusal = new PrimeLayoutException(
-                error.GetProperty("stage").GetString()!, error.GetProperty("message").GetString()!, status);
-            if (error.TryGetProperty("line", out var line))
+                error.GetProperty("stage").GetString()!, line is null ? message : $"line {line}: {message}", status)
             {
-                refusal.Line = line.GetInt32();
-            }
+                Line = line,
+            };
             if (error.TryGetProperty("issues", out var found))
             {
                 var issues = new List<Issue>();

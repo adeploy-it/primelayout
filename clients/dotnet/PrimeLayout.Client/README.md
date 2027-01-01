@@ -59,13 +59,13 @@ try
 }
 catch (PrimeLayoutException e)
 {
-    Console.Error.WriteLine($"{e.Stage} {e.Line} {e.Message}"); // template 12 …
+    Console.Error.WriteLine($"{e.Stage} {e.Message}"); // template line 12: …
 }
 ```
 
 `Stage` says what went wrong, [as in the API](https://github.com/adeploy-it/primelayout/blob/main/docs/API.md#errors),
 or is `connection` when the service did not answer. There are also `Status`,
-`Issues` (what `Strict` found) and `RetryAfter`, how long to wait when you have
+`Line`, `Issues` (what `Strict` found) and `RetryAfter`, how long to wait when you have
 asked too much: our service makes 30 reports a minute for each address. The
 client does not try again by itself.
 

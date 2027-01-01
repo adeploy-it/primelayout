@@ -37,7 +37,7 @@ test('a mistake in the template comes with its line', async () => {
   assert.equal(e.status, 422);
   assert.equal(e.stage, 'template');
   assert.equal(e.line, 13);
-  assert.ok(e.message);
+  assert.match(e.message, /^line 13: ./);
 });
 
 test('strict lists what a reader would see broken', async () => {

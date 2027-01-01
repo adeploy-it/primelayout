@@ -149,11 +149,12 @@ def _refusal(answer: HTTPError) -> PrimeLayoutError:
     retry_after = int(wait) if wait.isdecimal() else None
     try:
         error = json.loads(answer.read())["error"]
+        line = error.get("line")
         return PrimeLayoutError(
             error["stage"],
-            error["message"],
+            f"line {line}: {error['message']}" if line else error["message"],
             status=answer.code,
-            line=error.get("line"),
+            line=line,
             issues=[Issue(i["page"], i["message"]) for i in error.get("issues", [])],
             retry_after=retry_after,
         )

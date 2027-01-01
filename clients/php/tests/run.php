@@ -58,7 +58,7 @@ $tests = [
         $broken = str_replace('size: 18pt', 'size: huge', $template);
         $e = failure(static fn () => (new PrimeLayoutClient(url: $api))->renderPdf($broken, $data));
         same([422, 'template', 13], [$e->status, $e->stage, $e->templateLine]);
-        same(true, $e->getMessage() !== '');
+        same(1, preg_match('/^line 13: ./', $e->getMessage()));
     },
     'strict lists what a reader would see broken' => static function () use ($api, $template, $data): void {
         $client = new PrimeLayoutClient(url: $api);

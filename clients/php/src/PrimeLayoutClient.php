@@ -104,11 +104,12 @@ final class PrimeLayoutClient
             // Not the service's: a proxy's page, or another site.
             $error = ['stage' => 'connection', 'message' => "unexpected answer, with status $status"];
         }
+        $line = $error['line'] ?? null;
         return new PrimeLayoutException(
             $error['stage'],
-            $error['message'],
+            $line === null ? $error['message'] : "line $line: {$error['message']}",
             $status,
-            $error['line'] ?? null,
+            $line,
             $error['issues'] ?? [],
             $retryAfter,
         );

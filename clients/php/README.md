@@ -54,13 +54,13 @@ use PrimeLayout\Client\PrimeLayoutException;
 try {
     $client->renderPdf($template, $data);
 } catch (PrimeLayoutException $e) {
-    echo "$e->stage $e->templateLine {$e->getMessage()}"; // template 12 …
+    echo "$e->stage {$e->getMessage()}"; // template line 12: …
 }
 ```
 
 `stage` says what went wrong, [as in the API](https://github.com/adeploy-it/primelayout/blob/main/docs/API.md#errors),
 or is `connection` when the service did not answer. There are also `status`,
-`issues` (what `strict` found) and `retryAfter`, the seconds to wait when you
+`templateLine`, `issues` (what `strict` found) and `retryAfter`, the seconds to wait when you
 have asked too much: our service makes 30 reports a minute for each address.
 The client does not try again by itself.
 

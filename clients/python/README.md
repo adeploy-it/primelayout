@@ -49,12 +49,12 @@ from primelayout_client import PrimeLayoutError
 try:
     client.render_pdf(template, data)
 except PrimeLayoutError as e:
-    print(e.stage, e.line, e)  # template 12 …
+    print(e.stage, e)  # template line 12: …
 ```
 
 `stage` says what went wrong, [as in the API](https://github.com/adeploy-it/primelayout/blob/main/docs/API.md#errors),
 or is `connection` when the service did not answer. There are also `status`,
-`issues` (what `strict` found) and `retry_after`, the seconds to wait when you
+`line`, `issues` (what `strict` found) and `retry_after`, the seconds to wait when you
 have asked too much: our service makes 30 reports a minute for each address.
 The client does not try again by itself.
 

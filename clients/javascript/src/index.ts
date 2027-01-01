@@ -130,7 +130,7 @@ function refusal(answer: Response, text: string): PrimeLayoutError {
   try {
     const { stage, message, line, issues } = JSON.parse(text).error;
     if (typeof stage === 'string' && typeof message === 'string') {
-      return new PrimeLayoutError(stage, message, { status, line, issues, retryAfter });
+      return new PrimeLayoutError(stage, line ? `line ${line}: ${message}` : message, { status, line, issues, retryAfter });
     }
   } catch {
     // Not the service's: a proxy's page, or another site.

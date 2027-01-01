@@ -45,7 +45,7 @@ var tests = new (string Name, Func<Task> Run)[]
         using var client = new PrimeLayoutClient(new PrimeLayoutClientOptions { Url = api });
         var e = await Failure(client.RenderPdfAsync(template.Replace("size: 18pt", "size: huge"), data));
         Same((422, "template", 13), (e.Status, e.Stage, e.Line));
-        Same(true, e.Message != "");
+        Same(true, e.Message.StartsWith("line 13: "));
     }),
     ("strict lists what a reader would see broken", async () =>
     {

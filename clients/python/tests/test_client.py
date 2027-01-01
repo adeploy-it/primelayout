@@ -37,7 +37,7 @@ class RealApi(unittest.TestCase):
             PrimeLayoutClient(url=API).render_pdf(broken, DATA)
         self.assertEqual((e.exception.status, e.exception.stage), (422, "template"))
         self.assertEqual(e.exception.line, 13)
-        self.assertTrue(str(e.exception))
+        self.assertRegex(str(e.exception), "^line 13: .")
 
     def test_strict_lists_what_a_reader_would_see_broken(self):
         with self.assertRaises(PrimeLayoutError) as e:
