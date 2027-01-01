@@ -1,12 +1,18 @@
 //! `primelayout-api` — the engine as a public HTTP service.
 
 use std::net::SocketAddr;
+use std::path::PathBuf;
 use std::process::ExitCode;
+use std::sync::Arc;
 use std::time::Duration;
 
 use axum::http::HeaderName;
 use clap::{Parser, Subcommand};
+use primelayout_api::usage::{self, Usage};
 use primelayout_api::{router, worker, Config};
+
+/// How often the counts are written: what a crash can lose.
+const SAVE_EVERY: Duration = Duration::from_secs(60);
 
 #[derive(Parser)]
 #[command(
@@ -42,6 +48,10 @@ struct Cli {
     /// as `X-Forwarded-For`. Only behind a proxy: otherwise callers write it.
     #[arg(long, value_name = "HEADER")]
     client_ip_header: Option<HeaderName>,
+    /// Count the calls in this folder, without saying whose they are. The
+    /// command `usage` shows them.
+    #[arg(long, value_name = "FOLDER")]
+    usage: Option<PathBuf>,
 }
 
 #[derive(Subcommand)]
@@ -50,14 +60,21 @@ enum Command {
     /// starts these.
     #[command(hide = true)]
     Worker { memory: u64 },
+    /// How much the service is used, and how, up to a minute ago.
+    Usage {
+        /// The one the server was started with.
+        folder: PathBuf,
+    },
 }
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
-    if let Some(Command::Worker { memory }) = cli.command {
-        return worker::main(memory);
-    }
-    match serve(cli) {
+    let done = match cli.command {
+        Some(Command::Worker { memory }) => return worker::main(memory),
+        Some(Command::Usage { folder }) => usage::table(&folder).map(|t| print!("{t}")),
+        None => serve(cli),
+    };
+    match done {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("error: {e}");
@@ -79,13 +96,30 @@ async fn serve(cli: Cli) -> std::io::Result<()> {
     config.per_minute = cli.per_minute;
     config.at_once = cli.at_once;
     config.client_ip_header = cli.client_ip_header;
+    let usage = match &cli.usage {
+        Some(folder) => Some(Arc::new(Usage::open(folder)?)),
+        None => None,
+    };
+    config.usage = usage.clone();
 
     let listener = tokio::net::TcpListener::bind(cli.listen).await?;
     println!("PrimeLayout API  http://{}", listener.local_addr()?);
     let app = router(config).into_make_service_with_connect_info::<SocketAddr>();
+    if let Some(usage) = usage.clone() {
+        tokio::spawn(async move {
+            loop {
+                tokio::time::sleep(SAVE_EVERY).await;
+                // Tried again in a minute, with nothing lost meanwhile.
+                if let Err(e) = usage.save() {
+                    eprintln!("usage: {e}");
+                }
+            }
+        });
+    }
     axum::serve(listener, app)
         .with_graceful_shutdown(stopped())
-        .await
+        .await?;
+    usage.map_or(Ok(()), |usage| usage.save())
 }
 
 /// Ctrl-C, or what a container is stopped with.

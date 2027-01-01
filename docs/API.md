@@ -101,6 +101,12 @@ asked for, technical headers such as the browser's name, and the outcome. These
 logs are deleted within 30 days. If the service breaks down, the system's own
 error logs may keep the IP address and the headers for longer.
 
+We also count how much the service is used, and how: for each day the reports
+made, in which format and in how long, the errors, and whether the call came
+from a web page or from one of our libraries. These are only totals. They hold
+no addresses, nothing that tells one caller from another, and nothing of what
+was sent.
+
 Data about people is still sent to a server that is not yours. If you would
 rather not, the designer on the web makes the same reports inside the browser,
 and the service runs on your own machine too.
@@ -139,6 +145,31 @@ Behind a proxy every request seems to come from the proxy, so
 `--client-ip-header` must name the header where it writes the caller's address,
 or all callers share one allowance. The last address in it counts. **Without a
 proxy leave it out**: callers would write there whatever they like.
+
+To know whether it is used, and how, start it with `--usage` and a folder it can
+write to, then ask:
+
+```sh
+primelayout-api usage /var/lib/primelayout-api
+```
+
+```
+                     today    7 days   30 days    always
+report html              2         9        31        80
+report pdf              13        71       270       870
+from other               1         4        20       150
+from python             10        60       220       640
+from web-page            5        19        72       185
+time under-0.1s         14        77       290       921
+time under-1s            1         3        11        29
+error 422                1         3        11        25
+```
+
+`from` is one of our libraries (`js`, `python`, `php`, `dotnet`), `curl`, a web
+page or any other program; `error` is the status of the answer, or `hung-up` for
+callers that did not wait for it. Days are UTC. The counts are written every
+minute and when the service stops, in a JSON file for each day, and say nothing
+about who called. Without `--usage` nothing is counted.
 
 Each report is made in a process of its own, which is stopped when it goes past
 its limits and takes nothing else down with it. That is what makes it fit for
