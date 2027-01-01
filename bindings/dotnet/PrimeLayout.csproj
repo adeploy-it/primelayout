@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <PackageId>PrimeLayout</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Adriano D'Addiego (ADeploy)</Authors>
+    <Description>Make PDF and HTML reports from a template and JSON data, inside your program.</Description>
+    <PackageTags>pdf;report;reporting;template;invoice;html</PackageTags>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <PackageProjectUrl>https://primelayout.adeploy.it</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/adeploy-it/primelayout</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md;NOTICE.txt" Pack="true" PackagePath="/" />
+    <!-- Where .NET looks for the library of the system it runs on. -->
+    <None Include="runtimes/**" Pack="true" PackagePath="runtimes/" />
+    <Compile Remove="test/**" />
+  </ItemGroup>
+</Project>

@@ -5,7 +5,7 @@
 //!
 //! - every report is made in a process of its own, with so much time and so
 //!   much memory, and only that process reads what was sent ([`worker`]);
-//! - faces come from this program, never from the machine ([`report`]);
+//! - faces come from this program, never from the machine ([`primelayout_render`]);
 //! - callers are counted ([`rate`]), and past a number of requests at once
 //!   the next is told to come back rather than kept;
 //! - nothing that was sent is kept or logged.
@@ -14,7 +14,6 @@
 //! in front.
 
 pub mod rate;
-pub mod report;
 pub mod worker;
 
 use std::net::SocketAddr;
@@ -34,6 +33,7 @@ use serde_json::{json, Value};
 use tokio::sync::Semaphore;
 use tokio::time::timeout;
 
+use primelayout_render::error;
 use rate::Rate;
 use worker::Answer;
 
@@ -200,7 +200,7 @@ fn file(content_type: &'static str, bytes: Vec<u8>) -> Response {
 }
 
 fn refuse(status: StatusCode, stage: &str, message: impl Into<String>) -> Response {
-    json_response(status, &report::error(stage, message, 0))
+    json_response(status, &error(stage, message, 0))
 }
 
 fn later(status: StatusCode, message: &str, seconds: u64) -> Response {

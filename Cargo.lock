@@ -2404,7 +2404,7 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "clap",
- "primelayout-core",
+ "primelayout-render",
  "rustix",
  "serde_json",
  "tokio",
@@ -2445,6 +2445,22 @@ dependencies = [
  "primelayout-studio",
  "tauri",
  "tauri-build",
+]
+
+[[package]]
+name = "primelayout-engine"
+version = "0.1.0"
+dependencies = [
+ "primelayout-render",
+ "serde_json",
+]
+
+[[package]]
+name = "primelayout-render"
+version = "0.1.0"
+dependencies = [
+ "primelayout-core",
+ "serde_json",
 ]
 
 [[package]]

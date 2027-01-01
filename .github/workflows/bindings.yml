@@ -1,0 +1,116 @@
+# The packages for other languages (bindings/): built for every system, then
+# installed and tried on each. They end up in the `packages` artifact; nothing
+# here publishes them.
+name: Bindings
+
+on:
+  pull_request:
+    paths:
+      - bindings/**
+      - crates/primelayout-core/**
+      - crates/primelayout-render/**
+      - crates/primelayout-engine/**
+      - ui/site/examples/**
+      - ui/site/fonts/**
+      - Cargo.*
+      - .github/workflows/bindings.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bindings-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    name: Engine for ${{ matrix.systems }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # An old Linux, so that the library loads on newer ones too.
+          - systems: linux-x64 web
+            os: ubuntu-latest
+            container: quay.io/pypa/manylinux_2_28_x86_64
+          - systems: linux-arm64
+            os: ubuntu-24.04-arm
+            container: quay.io/pypa/manylinux_2_28_aarch64
+          - systems: win-x64
+            os: windows-latest
+          - systems: osx-x64 osx-arm64
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Toolchain
+        run: |
+          if ! command -v rustup; then
+            curl --proto '=https' -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          rustup update --no-self-update stable
+          rustup default stable
+      - run: node bindings/build.mjs ${{ matrix.systems }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ strategy.job-index }}
+          path: bindings/native
+          retention-days: 1
+
+  packages:
+    name: Packages
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-*
+          merge-multiple: true
+          path: bindings/native
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8
+      - run: node bindings/pack.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: out/bindings
+
+  test:
+    name: Packages on ${{ matrix.os }}
+    needs: packages
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: out/bindings
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8
+      - name: PHP
+        if: runner.os == 'macOS'
+        run: brew install --quiet php composer
+      - run: node bindings/test.mjs

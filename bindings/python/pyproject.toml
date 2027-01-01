@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "primelayout"
+version = "0.1.0"
+description = "Make PDF and HTML reports from a template and JSON data, inside your program"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE.txt"]
+authors = [{ name = "Adriano D'Addiego (ADeploy)" }]
+keywords = ["pdf", "report", "template", "invoice", "html"]
+
+[project.urls]
+Homepage = "https://primelayout.adeploy.it"
+Source = "https://github.com/adeploy-it/primelayout"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+primelayout = ["py.typed", "*.so", "*.dylib", "*.dll"]

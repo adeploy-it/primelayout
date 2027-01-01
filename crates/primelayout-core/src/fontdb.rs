@@ -17,7 +17,7 @@
 
 use std::collections::BTreeSet;
 use std::fs::File;
-use std::io::{Read, Seek, SeekFrom};
+use std::io::{Cursor, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
@@ -27,9 +27,10 @@ use std::sync::OnceLock;
 const MAX_DEPTH: usize = 4;
 
 /// One face: a file, and which face inside it when the file is a collection.
+/// The file is a path, or whatever tells apart those someone handed over.
 #[derive(Debug, Clone)]
-pub struct FaceEntry {
-    pub path: PathBuf,
+pub struct FaceEntry<P = PathBuf> {
+    pub path: P,
     /// Index within a `.ttc` collection; 0 for a plain font file.
     pub index: u32,
     /// Typographic family (name id 16) when present, else the legacy family
@@ -40,7 +41,7 @@ pub struct FaceEntry {
     pub subfamily: String,
 }
 
-impl FaceEntry {
+impl<P> FaceEntry<P> {
     /// How well this face answers a request for `style`, higher is better;
     /// `None` when it is the wrong style altogether.
     fn style_score(&self, style: &str) -> Option<u32> {
@@ -70,40 +71,48 @@ impl FaceEntry {
     }
 }
 
+/// Best face for the first family that has one, in the order given.
+///
+/// The list is tried in order like a CSS font stack, because a template
+/// that names `Inter, Arial, DejaVu Sans` is describing a preference, not
+/// a requirement, and a report should still print on the machine that
+/// only has the last one.
+pub fn find<'a, P>(
+    faces: &'a [FaceEntry<P>],
+    families: &[String],
+    style: &str,
+) -> Option<&'a FaceEntry<P>> {
+    for wanted in families {
+        let wanted = wanted.trim().to_ascii_lowercase();
+        if wanted.is_empty() {
+            continue;
+        }
+        let best = faces
+            .iter()
+            // Only the first face of a file is a candidate: the report
+            // carries the file's bytes, and the writers read face 0 of
+            // them. Picking face 3 of a collection would measure one
+            // typeface and render another. Extracting a face from a
+            // collection is SPEC §10 work.
+            .filter(|f| f.index == 0)
+            .filter(|f| f.family.to_ascii_lowercase() == wanted)
+            .filter_map(|f| f.style_score(style).map(|s| (s, f)))
+            .max_by_key(|(s, f)| (*s, std::cmp::Reverse(f.subfamily.len())));
+        if let Some((_, face)) = best {
+            return Some(face);
+        }
+    }
+    None
+}
+
 pub struct SystemFonts {
     faces: Vec<FaceEntry>,
 }
 
 impl SystemFonts {
-    /// Best face for the first family that has one, in the order given.
-    ///
-    /// The list is tried in order like a CSS font stack, because a template
-    /// that names `Inter, Arial, DejaVu Sans` is describing a preference, not
-    /// a requirement, and a report should still print on the machine that
-    /// only has the last one.
+    /// [`find`] among the faces of this machine.
     pub fn find(&self, families: &[String], style: &str) -> Option<&FaceEntry> {
-        for wanted in families {
-            let wanted = wanted.trim().to_ascii_lowercase();
-            if wanted.is_empty() {
-                continue;
-            }
-            let best = self
-                .faces
-                .iter()
-                // Only the first face of a file is a candidate: the report
-                // carries the file's bytes, and the writers read face 0 of
-                // them. Picking face 3 of a collection would measure one
-                // typeface and render another. Extracting a face from a
-                // collection is SPEC §10 work.
-                .filter(|f| f.index == 0)
-                .filter(|f| f.family.to_ascii_lowercase() == wanted)
-                .filter_map(|f| f.style_score(style).map(|s| (s, f)))
-                .max_by_key(|(s, f)| (*s, std::cmp::Reverse(f.subfamily.len())));
-            if let Some((_, face)) = best {
-                return Some(face);
-            }
-        }
-        None
+        find(&self.faces, families, style)
     }
 
     /// Every family name known, sorted — what a diagnostic offers when a
@@ -211,23 +220,26 @@ fn walk(dir: &Path, depth: usize, out: &mut Vec<FaceEntry>) {
 /// skipped in silence: a font directory is allowed to contain junk, and a
 /// report engine is not a font validator.
 fn read_faces(path: &Path, out: &mut Vec<FaceEntry>) {
-    let Ok(mut file) = File::open(path) else {
-        return;
-    };
-    let mut tag = [0u8; 4];
-    if file.read_exact(&mut tag).is_err() {
-        return;
+    if let Ok(mut file) = File::open(path) {
+        out.extend(faces_in(&mut file, path.to_path_buf()).unwrap_or_default());
     }
+}
+
+/// The faces of a font file already in memory, each marked with `path`; none
+/// when it is not a font.
+pub fn faces_of<P: Clone>(bytes: &[u8], path: P) -> Vec<FaceEntry<P>> {
+    faces_in(&mut Cursor::new(bytes), path).unwrap_or_default()
+}
+
+fn faces_in<P: Clone>(file: &mut (impl Read + Seek), path: P) -> Option<Vec<FaceEntry<P>>> {
+    let mut tag = [0u8; 4];
+    file.read_exact(&mut tag).ok()?;
     let offsets = if &tag == b"ttcf" {
         let mut head = [0u8; 8];
-        if file.read_exact(&mut head).is_err() {
-            return;
-        }
+        file.read_exact(&mut head).ok()?;
         let count = u32::from_be_bytes([head[4], head[5], head[6], head[7]]).min(64) as usize;
         let mut buf = vec![0u8; count * 4];
-        if file.read_exact(&mut buf).is_err() {
-            return;
-        }
+        file.read_exact(&mut buf).ok()?;
         buf.as_chunks()
             .0
             .iter()
@@ -237,20 +249,22 @@ fn read_faces(path: &Path, out: &mut Vec<FaceEntry>) {
         vec![0u32]
     };
 
+    let mut faces = Vec::new();
     for (index, offset) in offsets.into_iter().enumerate() {
-        if let Some((family, subfamily)) = read_names(&mut file, u64::from(offset)) {
-            out.push(FaceEntry {
-                path: path.to_path_buf(),
+        if let Some((family, subfamily)) = read_names(file, u64::from(offset)) {
+            faces.push(FaceEntry {
+                path: path.clone(),
                 index: index as u32,
                 family,
                 subfamily,
             });
         }
     }
+    Some(faces)
 }
 
 /// Family and subfamily of the face whose sfnt header starts at `base`.
-fn read_names(file: &mut File, base: u64) -> Option<(String, String)> {
+fn read_names(file: &mut (impl Read + Seek), base: u64) -> Option<(String, String)> {
     // Offset table: sfntVersion(4) numTables(2) …
     let mut header = [0u8; 12];
     file.seek(SeekFrom::Start(base)).ok()?;

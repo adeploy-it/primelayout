@@ -5,7 +5,9 @@ members = [
   "crates/primelayout-cli",
   "crates/primelayout-design",
   "crates/primelayout-studio",
+  "crates/primelayout-render",
   "crates/primelayout-api",
+  "crates/primelayout-engine",
   "crates/primelayout-wasm",
   "crates/primelayout-desktop",
 ]
@@ -18,7 +20,9 @@ default-members = [
   "crates/primelayout-cli",
   "crates/primelayout-design",
   "crates/primelayout-studio",
+  "crates/primelayout-render",
   "crates/primelayout-api",
+  "crates/primelayout-engine",
 ]
 
 [workspace.package]
@@ -35,7 +39,8 @@ categories = ["template-engine", "text-processing"]
 
 # A template engine reads a template and a JSON file, both of which arrive
 # from somewhere else. Nothing here needs to reach for `unsafe` to do that.
-# Only the wasm crate allows it, to hand bytes across its boundary.
+# Only the two crates that hand bytes across a boundary allow it, the wasm one
+# and the one other languages call.
 [workspace.lints.rust]
 unsafe_code = "deny"
 
@@ -46,6 +51,7 @@ primelayout-core = { path = "crates/primelayout-core", version = "0.1.0" }
 # (`simple-text`, rustybuzz) stays off.
 krilla = { version = "0.8", default-features = false, features = ["raster-images"] }
 primelayout-design = { path = "crates/primelayout-design", version = "0.1.0" }
+primelayout-render = { path = "crates/primelayout-render", version = "0.1.0" }
 primelayout-studio = { path = "crates/primelayout-studio", version = "0.1.0" }
 serde_json = "1"
 base64 = "0.22"
@@ -58,3 +64,11 @@ clap = { version = "4", default-features = false, features = [
   "error-context",
   "suggestions",
 ] }
+
+# What goes into the packages for other languages (`bindings/`): smaller, and
+# slower to build.
+[profile.bindings]
+inherits = "release"
+lto = true
+codegen-units = 1
+strip = true

@@ -12,8 +12,8 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command;
 use tokio::time::timeout;
 
-use crate::report::{make, Made, Refused};
 use crate::Config;
+use primelayout_render::{make, Made, Refused};
 
 const PDF: u8 = b'P';
 const HTML: u8 = b'H';
@@ -111,7 +111,7 @@ pub fn main(memory: u64) -> ExitCode {
     if std::io::stdin().read_to_end(&mut request).is_err() {
         return ExitCode::FAILURE;
     }
-    let (kind, bytes) = match make(&request) {
+    let (kind, bytes) = match make(&request, &[]) {
         Ok(Made::Pdf(b)) => (PDF, b),
         Ok(Made::Html(b)) => (HTML, b),
         Err(Refused::Request(e)) => (REQUEST, e.to_string().into_bytes()),
