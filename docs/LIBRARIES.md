@@ -13,7 +13,7 @@ install the files in `out/bindings/`:
 | JavaScript | `npm install ./primelayout-0.1.0.tgz`                          | Node 18 or newer, browsers |
 | Python     | `pip install ./primelayout-0.1.0-….whl`                        | Python 3.9 or newer |
 | C#         | `dotnet add package PrimeLayout --source <folder>`             | .NET 8 or newer; not .NET Framework |
-| PHP        | `composer config repositories.primelayout artifact <folder>`, then `composer require adeploy/primelayout` | PHP 8.1 or newer, with `proc_open` allowed |
+| PHP        | `composer config repositories.primelayout artifact <folder>`, then `composer require adeploy/primelayout` | PHP 8.1 or newer, with `proc_open` allowed; the `zip` extension to install it |
 
 JavaScript runs wherever WebAssembly does. The others carry the engine for
 Windows x64, macOS (Intel and Apple) and Linux (x64 and ARM). On Linux, Python

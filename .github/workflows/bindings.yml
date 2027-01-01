@@ -113,4 +113,8 @@ jobs:
       - name: PHP
         if: runner.os == 'macOS'
         run: brew install --quiet php composer
+      # Composer opens the package with it, and there it is off.
+      - name: PHP's zip extension
+        if: runner.os == 'Windows'
+        run: Add-Content (php -r "echo php_ini_loaded_file();") "`nextension=zip"
       - run: node bindings/test.mjs
