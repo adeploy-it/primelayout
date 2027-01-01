@@ -46,6 +46,7 @@ Fonts embedded in a report keep the licence they came with.
 | What                                 | Licence                              |
 |--------------------------------------|--------------------------------------|
 | `SPEC.md`, the template language     | CC-BY-4.0: anyone may implement it   |
+| `clients/`, which call the API       | MIT, in closed products too          |
 | `ui/site/fonts/`, the Inter typeface | SIL Open Font License 1.1            |
 | Rust crates in the binaries          | their own, in `THIRD-PARTY.txt`      |
 | Packages in the designer's page      | their own, in `crates/primelayout-studio/assets/designer-licenses.txt` |

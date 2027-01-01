@@ -4,7 +4,7 @@
   "type": "library",
   "keywords": ["pdf", "html", "report", "invoice", "template", "json"],
   "homepage": "https://primelayout.adeploy.it",
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "authors": [{ "name": "Adriano D'Addiego (ADeploy)" }],
   "support": {
     "issues": "https://github.com/adeploy-it/primelayout/issues",

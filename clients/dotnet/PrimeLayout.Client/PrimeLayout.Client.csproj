@@ -17,12 +17,12 @@
     <PackageTags>pdf;html;report;invoice;template;json</PackageTags>
     <PackageProjectUrl>https://primelayout.adeploy.it</PackageProjectUrl>
     <RepositoryUrl>https://github.com/adeploy-it/primelayout</RepositoryUrl>
-    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="README.md;LICENSE" Pack="true" PackagePath="/" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">

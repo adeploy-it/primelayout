@@ -11,7 +11,7 @@
   },
   "bugs": "https://github.com/adeploy-it/primelayout/issues",
   "author": "Adriano D'Addiego (ADeploy)",
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "type": "module",
   "exports": {
     "types": "./dist/index.d.ts",

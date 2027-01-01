@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "primelayout-client"
 description = "PDF and HTML reports from a template and JSON data, through the PrimeLayout API"
 readme = "README.md"
-license = "AGPL-3.0-only"
+license = "MIT"
 authors = [{ name = "Adriano D'Addiego (ADeploy)" }]
 keywords = ["pdf", "html", "report", "invoice", "template", "json"]
 requires-python = ">=3.10"

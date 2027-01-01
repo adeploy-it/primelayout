@@ -60,3 +60,8 @@ The client does not try again by itself.
 
 The template and the data travel to the service, which does not keep them:
 [privacy](https://github.com/adeploy-it/primelayout/blob/main/docs/API.md#privacy).
+
+## License
+
+[MIT](https://opensource.org/license/mit), in closed products too. The engine behind the service has
+[a licence of its own](https://github.com/adeploy-it/primelayout/blob/main/LICENSING.md).
