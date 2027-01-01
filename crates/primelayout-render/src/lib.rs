@@ -1,13 +1,18 @@
-//! From the text of a request to a report. This runs in the worker.
+//! From the text of a request to a report: what the HTTP API and the packages
+//! for other languages share, so that they answer alike.
+//!
+//! The same request gives the same bytes wherever it runs: nothing is read
+//! from the machine, its fonts and files included.
 
+use primelayout_core::fontdb::{self, FaceEntry};
 use primelayout_core::model::Template;
 use primelayout_core::{Error, FontStore};
 use serde_json::{json, Value};
 
 const KEYS: [&str; 5] = ["template", "data", "params", "format", "strict"];
 
-/// The one family there is, whatever a template asks for, as on the web
-/// site: a server's own fonts, and its files, are not for strangers.
+/// What a template is set in when nobody hands over the family it asks for,
+/// as on the web site.
 const FAMILY: &str = "Inter";
 
 macro_rules! face {
@@ -37,7 +42,9 @@ pub fn error(stage: &str, message: impl Into<String>, line: usize) -> Value {
     json!({ "error": e })
 }
 
-pub fn make(request: &[u8]) -> Result<Made, Refused> {
+/// `fonts` are font files. A `@font` of the template gets the one of its
+/// family and style, and Inter when its family is not there.
+pub fn make(request: &[u8], fonts: &[&[u8]]) -> Result<Made, Refused> {
     let bad = |message: String| Refused::Request(error("request", message, 0));
     let request: Value =
         serde_json::from_slice(request).map_err(|e| bad(format!("this is not JSON: {e}")))?;
@@ -67,8 +74,8 @@ pub fn make(request: &[u8]) -> Result<Made, Refused> {
 
     let t = primelayout_core::parse(source).map_err(at("template"))?;
     primelayout_core::params::resolve(&t, params).map_err(at("params"))?;
-    let report =
-        primelayout_core::compile_with(&t, data, params, &faces(&t)).map_err(at("layout"))?;
+    let faces = faces(&t, fonts).map_err(at("fonts"))?;
+    let report = primelayout_core::compile_with(&t, data, params, &faces).map_err(at("layout"))?;
     if strict {
         let issues = primelayout_core::check(&report).map_err(at("check"))?;
         if !issues.is_empty() {
@@ -93,9 +100,35 @@ fn at(stage: &'static str) -> impl Fn(Error) -> Refused {
     move |e| Refused::Report(error(stage, e.message, e.line))
 }
 
-fn faces(t: &Template) -> FontStore {
+fn faces(t: &Template, fonts: &[&[u8]]) -> primelayout_core::Result<FontStore> {
+    let mut given: Vec<FaceEntry<usize>> = Vec::new();
+    for (i, bytes) in fonts.iter().enumerate() {
+        let faces = fontdb::faces_of(bytes, i);
+        if faces.is_empty() {
+            let message = format!("font {} of those given is not a font file", i + 1);
+            return Err(Error::new(message));
+        }
+        given.extend(faces);
+    }
+
     let mut store = FontStore::new();
     for f in &t.fonts {
+        if let Some(face) = fontdb::find(&given, &f.families, &f.style) {
+            store.insert(&f.id, fonts[face.path].to_vec(), &face.family);
+            continue;
+        }
+        // Half a family in another face is a mistake, not a fallback.
+        let named = |g: &&FaceEntry<usize>| {
+            let mut asked = f.families.iter();
+            asked.any(|a| a.trim().eq_ignore_ascii_case(&g.family))
+        };
+        if let Some(face) = given.iter().find(named) {
+            let message = format!(
+                "font `{}`: `{}` was given, but not in style `{}`",
+                f.id, face.family, f.style
+            );
+            return Err(Error::at(f.line, message));
+        }
         let bytes: &[u8] = match f.style.as_str() {
             "bold" => face!("Bold"),
             "italic" => face!("Italic"),
@@ -104,5 +137,5 @@ fn faces(t: &Template) -> FontStore {
         };
         store.insert(&f.id, bytes.to_vec(), FAMILY);
     }
-    store
+    Ok(store)
 }

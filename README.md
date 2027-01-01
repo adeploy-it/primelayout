@@ -54,7 +54,10 @@ cargo run --release -p primelayout-cli -- render ui/site/examples/invoice.plyt u
 
 Change `.pdf` to `.html` for a web page with the same pages in it.
 
-To make reports from your own programs, there is an [HTTP API](docs/API.md):
+To make reports inside your own programs, offline, there are
+[libraries for JavaScript, Python, C# and PHP](docs/LIBRARIES.md).
+
+Or there is an [HTTP API](docs/API.md):
 send a template and its data, get the PDF or the HTML back.
 
 ## Why PrimeLayout
@@ -112,6 +115,7 @@ template format can still change before 1.0. Not there yet:
 |---|---|
 | [Writing templates](docs/TEMPLATES.md) | Groups, parameters, charts, crosstabs, subreports, by example |
 | [The designer](docs/DESIGNER.md) | On your computer, as a web site, as a desktop app |
+| [In your program](docs/LIBRARIES.md) | The engine in JavaScript and TypeScript, Python, C# and PHP |
 | [The API](docs/API.md) | Reports over HTTP: calling the service, and running your own |
 | [SPEC.md](SPEC.md) | The template language, in full |
 | [How layout works](docs/ENGINE.md) | From template to pages |

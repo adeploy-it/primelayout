@@ -21,3 +21,6 @@ Thumbs.db
 /ui/node_modules/
 /ui/dist/
 /ui/.angular/
+
+# The packages for other languages: the compiled engine (see bindings/README.md)
+/bindings/native/

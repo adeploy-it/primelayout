@@ -1,4 +1,4 @@
-Rust crates in primelayout-cli, primelayout-studio, primelayout-api, primelayout-wasm.
+Rust crates in primelayout-cli, primelayout-studio, primelayout-api, primelayout-wasm, primelayout-engine.
 Written by scripts/third-party.mjs: do not edit.
 
 adler2 2.0.1: 0BSD OR MIT OR Apache-2.0

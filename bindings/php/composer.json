@@ -1,0 +1,14 @@
+{
+  "name": "adeploy/primelayout",
+  "description": "Make PDF and HTML reports from a template and JSON data, on your own server",
+  "keywords": ["pdf", "report", "template", "invoice", "html"],
+  "type": "library",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://primelayout.adeploy.it",
+  "authors": [{ "name": "Adriano D'Addiego (ADeploy)" }],
+  "require": {
+    "php": ">=8.1",
+    "ext-json": "*"
+  },
+  "autoload": { "psr-4": { "PrimeLayout\\": "src/" } }
+}

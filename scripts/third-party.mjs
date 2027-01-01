@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const [only, out = 'THIRD-PARTY.txt'] = process.argv.slice(2);
-const ours = only ? [only] : ['primelayout-cli', 'primelayout-studio', 'primelayout-api', 'primelayout-wasm'];
+const ours = only ? [only] : ['primelayout-cli', 'primelayout-studio', 'primelayout-api', 'primelayout-wasm', 'primelayout-engine'];
 
 // Permissive, all of them. MPL-2.0 asks only that its own files stay open.
 const FINE = new Set([

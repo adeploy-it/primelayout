@@ -45,6 +45,9 @@ The desktop app needs a system webview (always present on Windows 10 and 11;
 | `crates/primelayout-design` | What the designer asks the engine             |
 | `crates/primelayout-studio` | The designer over loopback HTTP, and its files|
 | `crates/primelayout-api`    | The engine as a public HTTP service           |
+| `crates/primelayout-render` | From a JSON request to a report, for the API and the libraries |
+| `crates/primelayout-engine` | The engine as a library and a program for other languages |
+| `bindings/`                 | The packages for JavaScript, Python, C# and PHP |
 | `crates/primelayout-wasm`   | The engine for the designer as a web site     |
 | `ui/`                       | The designer's page (Angular)                 |
 | `crates/primelayout-desktop`| The designer as a desktop app (Tauri)         |
