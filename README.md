@@ -124,7 +124,8 @@ Found a problem, or missing something? [Open an issue](https://github.com/adeplo
 
 Free software under the [GNU AGPL, version 3](LICENSE), for commercial use too.
 To put PrimeLayout in a closed product, or to offer your changed version online
-without publishing it, there is a **commercial license**: write to
+without publishing it, there is a **commercial license**, free until the product
+earns more than EUR 100,000 a year: write to
 [info@adeploy.it](mailto:info@adeploy.it). The reports you make and the
 templates you write are yours either way. [LICENSING.md](LICENSING.md) says it
 in full.

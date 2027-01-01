@@ -8,13 +8,15 @@
 //! - faces come from this program, never from the machine ([`report`]);
 //! - callers are counted ([`rate`]), and past a number of requests at once
 //!   the next is told to come back rather than kept;
-//! - nothing that was sent is kept or logged.
+//! - nothing that was sent is kept or logged; how much the service is used
+//!   can be counted, without saying by whom ([`usage`]).
 //!
 //! TLS, and callers that send one byte a minute, are for the reverse proxy
 //! in front.
 
 pub mod rate;
 pub mod report;
+pub mod usage;
 pub mod worker;
 
 use std::net::SocketAddr;
@@ -35,6 +37,7 @@ use tokio::sync::Semaphore;
 use tokio::time::timeout;
 
 use rate::Rate;
+use usage::Usage;
 use worker::Answer;
 
 /// How long a request may take to arrive once its headers have.
@@ -65,6 +68,8 @@ pub struct Config {
     /// Where the proxy in front writes the caller's address. Without a proxy
     /// it must stay empty: anyone could write anything there.
     pub client_ip_header: Option<HeaderName>,
+    /// Where calls are counted, if they are.
+    pub usage: Option<Arc<Usage>>,
 }
 
 impl Config {
@@ -81,6 +86,7 @@ impl Config {
             per_minute: 30,
             at_once: 2,
             client_ip_header: None,
+            usage: None,
         }
     }
 }
@@ -129,6 +135,20 @@ async fn render(
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
     request: Request,
 ) -> Response {
+    let usage = api.config.usage.as_ref();
+    let asked = usage.map(|usage| usage.asked(request.headers()));
+    let response = make(&api, peer, request).await;
+    if let Some(asked) = asked {
+        // Only a page comes with a policy.
+        let html = response
+            .headers()
+            .contains_key(header::CONTENT_SECURITY_POLICY);
+        asked.answered(response.status(), html);
+    }
+    response
+}
+
+async fn make(api: &Api, peer: SocketAddr, request: Request) -> Response {
     let config = &api.config;
     let caller = rate::caller(request.headers(), config.client_ip_header.as_ref(), peer);
     let _pass = match api.rate.enter(caller) {

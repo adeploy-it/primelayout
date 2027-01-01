@@ -25,7 +25,34 @@ counts, not this summary):
 
 If you cannot or do not want to publish your source, a commercial licence lets
 you put PrimeLayout in a closed product or service without the duties of the
-AGPL. To ask for one, write to [info@adeploy.it](mailto:info@adeploy.it).
+AGPL.
+
+**It is free until the product earns more than EUR 100,000 a year.** Above
+that, it is paid.
+
+| Your product                                  | What you need          | Cost |
+|-----------------------------------------------|------------------------|------|
+| Follows the AGPL, whatever it earns           | nothing more           | free |
+| Is closed, and earns up to EUR 100,000 a year | the commercial licence | free |
+| Is closed, and earns more than that           | the commercial licence | paid |
+
+How the amount is counted:
+
+- it is what you took, before VAT, in your last financial year, from the
+  product or service that contains PrimeLayout: sales, subscriptions, licences,
+  support and customisation. The rest of your turnover does not count;
+- more than one product with PrimeLayout in it, or more than one company of the
+  same group selling them, count together;
+- in the first year, it is what you have taken so far;
+- if you build software for a client, the amount is what the client earns from
+  it when they sell it on, and what you are paid for it when they do not.
+
+When you pass the threshold you have 90 days to tell us and move to the paid
+licence. Nothing is due for the time before.
+
+In both cases the licence is an agreement with us, not this page: write to
+[info@adeploy.it](mailto:info@adeploy.it) with the name of your company and of
+the product. The free one asks for nothing else.
 
 ## What you make with it is yours
 
