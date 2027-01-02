@@ -101,11 +101,12 @@ asked for, technical headers such as the browser's name, and the outcome. These
 logs are deleted within 30 days. If the service breaks down, the system's own
 error logs may keep the IP address and the headers for longer.
 
-We also count how much the service is used, and how: for each day the reports
-made, in which format and in how long, the errors, and whether the call came
-from a web page or from one of our libraries. These are only totals. They hold
-no addresses, nothing that tells one caller from another, and nothing of what
-was sent.
+We also count how much the service is used, and how: for each call when it was
+made, whether it gave a PDF, an HTML page or an error, roughly how long it
+took, and whether it came from a web page or from one of our libraries. This
+goes to a statistics program of ours, Umami, on the same server. It holds no
+addresses, nothing that tells one caller from another, and nothing of what was
+sent.
 
 Data about people is still sent to a server that is not yours. If you would
 rather not, the designer on the web makes the same reports inside the browser,
@@ -170,6 +171,22 @@ page or any other program; `error` is the status of the answer, or `hung-up` for
 callers that did not wait for it. Days are UTC. The counts are written every
 minute and when the service stops, in a JSON file for each day, and say nothing
 about who called. Without `--usage` nothing is counted.
+
+To see the same in charts, have the service tell an
+[Umami](https://umami.is) of yours too, with the id of a website you add there:
+
+```sh
+primelayout-api --usage /var/lib/primelayout-api \
+  --umami 127.0.0.1:3000 --umami-website 00000000-0000-0000-0000-000000000000
+```
+
+Each call is an event, under *Events* in Umami: `report-pdf`, `report-html` or
+`error-` and the status, with `from` and `time` among its properties. There are
+no page views, and all calls seem to come from one visitor, the service itself:
+Umami is never told who called. Calls refused for being too many (429, 503) are
+only in the counts above. If Umami is not there, events are lost and reports go
+on. The connection is not encrypted, so keep Umami on the same machine or
+network.
 
 Each report is made in a process of its own, which is stopped when it goes past
 its limits and takes nothing else down with it. That is what makes it fit for

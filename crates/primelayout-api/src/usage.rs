@@ -16,6 +16,8 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use axum::http::{header, HeaderMap, StatusCode};
 use serde_json::json;
 
+use crate::umami::Umami;
+
 /// Our own libraries, by what they say in `User-Agent` before the version.
 const PROGRAMS: [(&str, &str); 5] = [
     ("primelayout-client-js", "from js"),
@@ -42,7 +44,8 @@ pub struct Usage {
 /// A request being answered: counted when dropped, so also when its caller
 /// hangs up halfway.
 pub struct Asked {
-    usage: Arc<Usage>,
+    usage: Option<Arc<Usage>>,
+    umami: Option<Umami>,
     from: &'static str,
     since: Instant,
     outcome: Vec<String>,
@@ -61,15 +64,6 @@ impl Usage {
         };
         usage.save()?;
         Ok(usage)
-    }
-
-    pub fn asked(self: &Arc<Self>, headers: &HeaderMap) -> Asked {
-        Asked {
-            usage: self.clone(),
-            from: from(headers),
-            since: Instant::now(),
-            outcome: vec!["error hung-up".into()],
-        }
     }
 
     pub fn count_on<'a>(&self, day: Day, names: impl IntoIterator<Item = &'a str>) {
@@ -97,6 +91,16 @@ impl Usage {
 }
 
 impl Asked {
+    pub fn new(usage: Option<Arc<Usage>>, umami: Option<Umami>, headers: &HeaderMap) -> Asked {
+        Asked {
+            usage,
+            umami,
+            from: from(headers),
+            since: Instant::now(),
+            outcome: vec!["error hung-up".into()],
+        }
+    }
+
     pub fn answered(mut self, status: StatusCode, html: bool) {
         self.outcome = if status.is_success() {
             let format = if html { "report html" } else { "report pdf" };
@@ -110,7 +114,13 @@ impl Asked {
 impl Drop for Asked {
     fn drop(&mut self) {
         let outcome = self.outcome.iter().map(String::as_str);
-        self.usage.count_on(today(), outcome.chain([self.from]));
+        let names: Vec<&str> = outcome.chain([self.from]).collect();
+        if let Some(usage) = &self.usage {
+            usage.count_on(today(), names.iter().copied());
+        }
+        if let Some(umami) = &self.umami {
+            umami.tell(&names);
+        }
     }
 }
 

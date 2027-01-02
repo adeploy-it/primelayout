@@ -9,13 +9,14 @@
 //! - callers are counted ([`rate`]), and past a number of requests at once
 //!   the next is told to come back rather than kept;
 //! - nothing that was sent is kept or logged; how much the service is used
-//!   can be counted, without saying by whom ([`usage`]).
+//!   can be counted, without saying by whom ([`usage`], [`umami`]).
 //!
 //! TLS, and callers that send one byte a minute, are for the reverse proxy
 //! in front.
 
 pub mod rate;
 pub mod report;
+pub mod umami;
 pub mod usage;
 pub mod worker;
 
@@ -37,7 +38,8 @@ use tokio::sync::Semaphore;
 use tokio::time::timeout;
 
 use rate::Rate;
-use usage::Usage;
+use umami::Umami;
+use usage::{Asked, Usage};
 use worker::Answer;
 
 /// How long a request may take to arrive once its headers have.
@@ -70,6 +72,8 @@ pub struct Config {
     pub client_ip_header: Option<HeaderName>,
     /// Where calls are counted, if they are.
     pub usage: Option<Arc<Usage>>,
+    /// Who else is told of them.
+    pub umami: Option<Umami>,
 }
 
 impl Config {
@@ -87,6 +91,7 @@ impl Config {
             at_once: 2,
             client_ip_header: None,
             usage: None,
+            umami: None,
         }
     }
 }
@@ -135,16 +140,12 @@ async fn render(
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
     request: Request,
 ) -> Response {
-    let usage = api.config.usage.as_ref();
-    let asked = usage.map(|usage| usage.asked(request.headers()));
+    let (usage, umami) = (api.config.usage.clone(), api.config.umami.clone());
+    let asked = Asked::new(usage, umami, request.headers());
     let response = make(&api, peer, request).await;
-    if let Some(asked) = asked {
-        // Only a page comes with a policy.
-        let html = response
-            .headers()
-            .contains_key(header::CONTENT_SECURITY_POLICY);
-        asked.answered(response.status(), html);
-    }
+    // Only a page comes with a policy.
+    let policy = header::CONTENT_SECURITY_POLICY;
+    asked.answered(response.status(), response.headers().contains_key(policy));
     response
 }
 

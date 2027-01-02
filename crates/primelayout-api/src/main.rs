@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use axum::http::HeaderName;
 use clap::{Parser, Subcommand};
+use primelayout_api::umami::Umami;
 use primelayout_api::usage::{self, Usage};
 use primelayout_api::{router, worker, Config};
 
@@ -52,6 +53,13 @@ struct Cli {
     /// command `usage` shows them.
     #[arg(long, value_name = "FOLDER")]
     usage: Option<PathBuf>,
+    /// Tell an Umami of each call too, without saying whose it is: its host
+    /// and port, on this machine or network since this is not encrypted.
+    #[arg(long, value_name = "HOST:PORT", requires = "umami_website")]
+    umami: Option<String>,
+    /// The id of the website in Umami that the calls are for.
+    #[arg(long, value_name = "ID", requires = "umami")]
+    umami_website: Option<String>,
 }
 
 #[derive(Subcommand)]
@@ -101,6 +109,9 @@ async fn serve(cli: Cli) -> std::io::Result<()> {
         None => None,
     };
     config.usage = usage.clone();
+    if let (Some(address), Some(website)) = (cli.umami, cli.umami_website) {
+        config.umami = Some(Umami::start(address, website));
+    }
 
     let listener = tokio::net::TcpListener::bind(cli.listen).await?;
     println!("PrimeLayout API  http://{}", listener.local_addr()?);

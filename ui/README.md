@@ -71,7 +71,9 @@ speaks English alone; the languages it offers are named in the page's head by
 
 Before publishing, fill in `site.json` (who owns the site, their address and
 VAT number, a contact, the date of the privacy page). What is empty shows
-highlighted on the pages, and the build says so.
+highlighted on the pages, and the build says so. `visits` is the
+[Umami](https://umami.is) that counts the visits to `host`, through
+`site/visit.js`: take it out of a copy of your own, or put yours.
 
 A subreport is edited through a view of the template (`enter` and `leave` in
 `src/app/ops.ts`): `Store.model` is what is open, `Store.root` all of it.
